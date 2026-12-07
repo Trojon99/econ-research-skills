@@ -92,7 +92,7 @@ For a substantial English draft, rewrite, or manuscript audit, also read [editor
 
 For detailed structural and reduced-form patterns, read [writing-frameworks.md](references/writing-frameworks.md). When selecting a model for a section, read [benchmark-corpus.md](references/benchmark-corpus.md) and choose the paper whose rhetorical function best matches the task. If the user supplies a specific model paper, prioritize its functional structure and rhetorical moves without copying distinctive wording.
 
-When revising completed prose that sounds generic, formulaic, over-polished, or AI-written, or when the user asks for an AI-flavor diagnosis, read [humanizing-prose.md](references/humanizing-prose.md). Use its conservative two-pass audit. Improve specificity, economic reasoning, and evidence discipline without making the prose casual or mechanically banning legitimate academic conventions.
+When revising prose that sounds defensive, overqualified, generic, formulaic, over-polished, or AI-written, or when the user asks for an AI-flavor diagnosis, read [humanizing-prose.md](references/humanizing-prose.md). Use its conservative two-pass audit. Improve specificity, economic reasoning, and evidence discipline without making the prose casual or mechanically banning legitimate academic conventions.
 
 ## Handle LaTeX and Overleaf
 

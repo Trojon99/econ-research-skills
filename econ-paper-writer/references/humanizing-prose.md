@@ -33,6 +33,16 @@ Do not rewrite a passage solely because it contains formal vocabulary, polished 
 
 Do not use a blacklist mechanically. A familiar phrase may be justified; the relevant question is whether it hides an economic object, evidentiary step, or logical relationship.
 
+## Replace preemptive defenses with supported claims
+
+When a paragraph leads with what the paper does *not* claim, first ask: what comparison, estimate, or prediction can the reader take away? State that result directly, with the same population, outcome, units and strength of inference. Then test each qualification: would removing it change what a careful reader could infer? If yes, keep it next to the claim it limits. If no, cut it. State a shared limitation once where it first matters; repeat it in a standalone abstract or figure note when omission there would mislead.
+
+- **Descriptive evidence (illustrative):** If the table compares attendance by route availability after an expansion, replace “We do not claim that bus service caused attendance to rise” with “After the expansion, attendance was higher at schools served by the new routes than at unserved schools.” A post-expansion difference is not a rise, and “was higher” is not “raised.” If route assignment threatens the interpretation and this has not been explained, name the selection issue once.
+- **Imprecise estimates:** Do not turn “we cannot rule out a meaningful decline” into “there was no decline.” Give the estimate and interval. If the decision hinges on a particular decline, state whether the interval includes it. Here the qualification carries information.
+- **Proposed mechanisms:** Cut stacked hedges, not the hypothesis. “One possible explanation is lower travel costs” makes a different claim from “Lower travel costs explain the result.” Keep the first if the mechanism is plausible but untested; give the evidence if it was tested. In a referee response, answer an actual objection explicitly rather than applying the manuscript rule mechanically.
+
+Adapted from [writing-rules: argumentation](https://github.com/Sfgangloff/writing-rules/blob/b965a532e2066cff8ce45d6177f7974d7041d42d/plugin/skills/academic-writing/reference/argumentation.md) and [style](https://github.com/Sfgangloff/writing-rules/blob/b965a532e2066cff8ce45d6177f7974d7041d42d/plugin/skills/academic-writing/reference/style.md). Phrase lists such as [Voices: Hedging](https://github.com/jdkato/voices/blob/7a148afaa39f60a427faab96ee4dd8653d39b538/Voices/styles/Direct/Hedging.yml) are prompts for review, not automatic deletions. No external linter is required.
+
 ## Calibrate by section
 
 | Section | Humanization target |
