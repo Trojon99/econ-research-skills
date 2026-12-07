@@ -33,6 +33,18 @@ ATE使用同一目标人口的S分布；ATT的反事实标准化使用实际trea
 
 不要为总效应机械调整中介。条件化M=m与干预do(M=m)不同，既可能截断中介路径，也可能开放其他路径；控制前后系数变化不是机制分解的证明。直接/间接效应的额外条件另读[中介参考](mediation-estimands-audit.md)，分派与人群目标另读[潜在结果参考](potential-outcomes-assignment.md)。[1,2]
 
+## 简化图时保留设计所用的变量
+
+可分别保留机制详图和展示用简图，但要检查简图还能否表达原来的比较。在线课程例中，把「居住地→网络接入→上网课」压成一条箭头，仍能讲清居住地影响选课，却删去了研究拟用的工具。反过来，若目的只是估计总效应，也不必测量每个孤立的中间环节。删点前问：它是否负责分派、选择入样、定义干预或区分两种机制？保留它也不等于工具的排除限制已经成立。[Huntington-Klein，第7章 §7.3](https://theeffectbook.net/ch-DrawingCausalDiagrams.html)
+
+区分图中的因果变量和回归式中的交互项。若结果取决于处理和基线特征，两条入箭既容许加性也容许效应异质性；要说明异质性，写清在哪个结果尺度上比较哪些处理反差。为教学另画的乘积节点是两变量的确定函数，不应据此声称可单独干预它、把它当作中介，或固定它来识别总效应。[第6章 §6.5，图6.8–6.10](https://theeffectbook.net/ch-CausalDiagrams.html)
+
+## 工具在处理上游，经典前门中介在下游
+
+不要因两者都能在某些情形处理未测混杂，就把找到自然实验写成满足前门准则。若提议的是下游中介 M，逐条问：它是否截断 D→Y 的**全部**有向路径？D 至 M 是否没有开放的后门？D 是否阻断 M 至 Y 的全部后门？例如即使测到了肺中积焦油，只要吸烟还有绕过它的致病渠道，经典前门公式便不能据此识别总效应。中介解释了“大部分”不够。
+
+在这些图条件及相应一致性、支持条件下，离散情形先把同一 m 下的结果按原处理分布标准化，再按干预 d 下的中介分布平均：`P(y|do(d)) = Σ_m P(m|d) Σ_a P(y|m,a)P(a)`。内层的 a 遍历原处理值，不是把 a 固定为 d；两个回归系数相乘不是一般公式。[教材 §9.5 图9.6–7](https://theeffectbook.net/ch-FindingFrontDoors.html) 为教学例；形式条件见 [Pearl, Causality, 2版，Definition 3.3.3](https://archive.illc.uva.nl/cil/uploaded_files/inlineitem/Pearl_2009_Causality.pdf)，公式参见 [Finding and Listing Front-door Adjustment Sets，Definition 1 / Eq. 3](https://arxiv.org/html/2210.05816v2)。未验证吸烟例的实证假设。
+
 ## 来源与证据边界
 
 [1] Cunningham，指定[在线第一版第3章](https://mixtape-1ed.netlify.app/03-directed_acyclical_graphs)，§§3.1–3.2，2026-10-15快照。用于机制/选择图例；不照录其含混定义或把图例的回归解释推广成定理。

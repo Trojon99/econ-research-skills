@@ -42,3 +42,9 @@ fuzzy先保留资格Z、实际D、ΔY与ΔD；局部排除、单调、一致性�
 donut扩大到c的外推缺口，不自动消除sorting或识别另一个LATE。比较窗口/语言实现前固定assignment时点、running-variable时点、结果horizon和样本筛选；中心化及左右交互决定系数是否为c处截距差，bins、kernel、带宽和多项式阶数不是同一选择。
 
 来源：Cunningham[第一版第6章](https://mixtape-1ed.netlify.app/06-regression_discontinuity) §§6.1–6.4，2026-10-15快照；以上是reading-level有条件概念综合，非原应用、RKD全理论或最新软件复制。RBC/离散支持等既有门槛继续保留；不从教材年代的软件可用性断言当前不存在实现。
+
+## 不在断点上的堆积也可能改变跳跃
+
+在拟合窗口内标出所有集中取值，而不只盯着断点。例如出生体重整百克记录若对应不同的风险构成，离断点较远的重质量点也能拉动单侧斜率，进而改变断点截距。比较堆积点的基期特征与非堆积点预测的局部趋势，记录各窗口纳入哪些堆积点。只剔除断点附近的 donut 不保证修复；剔除或分层后仍须报告两侧支持与目标人群。
+
+来源：[Huntington-Klein, *The Effect*，第20章](https://theeffectbook.net/ch-RegressionDiscontinuity.html) §20.3.3、图20.20；参照 [Barreca、Lindo、Waddell 工作稿](https://www.nber.org/system/files/working_papers/w17408/w17408.pdf) 图3的窗口内堆积位置比较。教材案例作方法说明，未运行示例或复现应用。

@@ -48,3 +48,9 @@ For DID target/scale/trend sensitivity see `did-target-sensitivity.md`; for IV a
 区分随机获得机会A与实际接受版本T；A随机不使T随机。版本反应与版本分配成分需要各自潜在结果/可忽略性和支持，不能从分解名称识别歧视或福利最优分配。来源：[1684](https://www.lianxh.cn/details/1684.html)；[Heiler–Knaus v1](https://arxiv.org/html/2507.01517v1) §§4–6、[作者notebook](https://mcknaus.github.io/assets/code/RNB_HK2_decomposition.nb.html) S.1–S.2。本轮另回读notebook：女性d1=-35.381946是组别均值分解成分，不是培训处理差；女性真正DiM=12.295069，男性DiM=19.909288。不能据前者称女性培训负效应。notebook当前版本与v1可能不同，未运行作者代码/审全证明。
 
 把估计事件反应作为第二步outcome时，第一步是带噪声测量非真实ITE。事件总体稳定要个体潜在时点限制或另一路径，分布不变/不拒绝不证明个体不变。full-horizon限制改变总体；第二步政策识别、生成误差与簇级推断另审。来源：[1708](https://www.lianxh.cn/details/1708.html)；[作者指定v2](https://arxiv.org/html/2403.19563v2) §§2–4/B.3/A.1、[unitdid作者文档](https://kazuyanagimoto.com/unitdid/)。原页面题名和抽取服务新版摘要冲突，采用指定版不混引，未审所有附录或复现。
+
+## 差异失访：固定全分配组的界
+
+随机分配且结果为二元时，令 rₐ 为分配组 a 的留存率、mₐ 为留存者结果均值、uₐ 为失访者均值。全组均值为 rₐmₐ+(1−rₐ)uₐ。只知 uₐ∈[0,1]，组均值界为 [Lₐ,Uₐ]=[rₐmₐ,rₐmₐ+1−rₐ]；两组失访均值不受跨组限制时，分配效应范围为 [L₁−U₀,U₁−L₀]。这不是始终可观测者效应，也不是置信区间。加“留存减失访的结果差两组相同”时，先求同一差值在两组均可行的范围，再判断是否要另加方向限制；相等本身不等于非负。以 r₁=.9、r₀=.8、m₁=.8、m₀=.6 为例，仅支持界为 [.04,.34]，仅等差为 [.18,.26]，等差且非负才是 [.20,.26]。端点用样本比例估计时，推广至总体的抽样不确定性另算。
+
+来源：[Huntington-Klein, *The Effect*，第21章](https://theeffectbook.net/ch-PartialIdentification.html) §21.1.2、式21.3–21.5；数字据分解重算。教材案例作方法说明，未运行示例或复现应用。

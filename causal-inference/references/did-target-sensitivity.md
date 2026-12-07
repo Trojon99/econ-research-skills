@@ -58,3 +58,9 @@ DDD=DID_eligible−DID_comparison，关键是无处理时eligible−comparison�
 改变面板窗口可同时改2×2效应和分解权重，系数变化不一概是混杂变化。late-on-early比较的动态污染是早组ATT在两个比较期的signed增量的相反数，汇总还乘实际比较权重；绝对值增大不普遍推出负bias。非负2×2比较权重和可能为负的ATT展开权重继续分开，不扩展最简分解到任意控制、反转或不平衡面板。
 
 来源：Cunningham[第一版第9章](https://mixtape-1ed.netlify.app/09-difference_in_differences) §§9.2、9.4–9.6，2026-10-15快照；[Olden–Møen](https://academic.oup.com/ectj/article/25/3/531/6545797)，Econometrics Journal2022，§5 Eqs5.1–5.7，定向原源核gap-PT而非全文证明。cohort聚合另对照[CS作者稿](https://arxiv.org/html/1803.09015) §3.1.1 Eq3.4；未执行作者实现。signed污染只作指定代数比较，未重估应用。当前软件选项/安装版另核，不由这份第一版阅读更新整个现代DID前沿。
+
+## 地区分配、实际暴露与斜率双差
+
+混合供水区与另一供水区的霍乱死亡率双差，首先比较的是地区供水制度的变化。在未处理趋势可比等条件下可解释为地区层面政策效应；没有各组个人实际用水变化及额外排除等条件，不能还原为每位改饮净水者的效应，也不能直接断言偏误必向零。若研究的是政策是否改变收入与成绩的梯度，给定线性规格且含全部低阶项，组别×时期×收入系数是四个组期斜率的双差；它不是收入本身的因果回报。
+
+来源：[Huntington-Klein, *The Effect*，第18章](https://theeffectbook.net/ch-DifferenceinDifference.html) §§18.1.2、18.3.3。教材案例作方法说明，未运行示例或复现应用。

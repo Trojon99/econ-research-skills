@@ -4,6 +4,10 @@ This repository is actively maintained. Significant changes to skill behavior, r
 
 The project uses a lightweight Semantic Versioning convention. During `0.x`, MINOR releases may include architectural or naming changes while the skill system is still stabilizing. Starting with `1.0.0`, standard SemVer compatibility rules apply.
 
+## [0.4.16] - 2026-12-07
+
+- Extend existing design, causal inference, descriptive analysis and workflow references with sourced diagnostics from *The Effect*. Distinguish attrition bounds from confidence intervals, trace actual weighting and outcome-model steps, and check event windows and counterfactuals across implementations. No upstream code or data are bundled.
+
 ## [0.4.15] - 2026-12-01
 
 - Distinguish relative subgroup responses to administrative hurdles from each group's contribution to lost utilization; document eligibility imputations and interpretation limits.

@@ -59,3 +59,15 @@ Monte Carlo从指定DGP重复生成数据，bootstrap从观测样本按适当依
 [3] Imai–Kim，[When Should We Use Unit Fixed Effects Regression Models for Causal Inference with Longitudinal Data?](https://imai.fas.harvard.edu/research/files/FEmatch.pdf)，AJPS2019，pp467–470选读，静态unit-FE与DID的区别；非全篇/所有动态FE定理。
 
 [4] Stata官方[robust/cluster FAQ](https://www.stata.com/support/faqs/statistics/standard-errors-and-vce-cluster-option/)，Comparing the three variance estimators相关段；核score-sum结构与SE可能较小，不代表任何本机软件已执行。全文中的投影/分解是有条件概念和代数，非研究结果复现。
+
+## 组均值回归：人数、精度与抽样权重不是同一件事
+
+以班级平均成绩为例。若设计向量在班内完全相同，按班内有效学生数加权拟合班均值，与在同一批学生上做无权 OLS 有相同点估计（逐班展开平方损失，班内离差平方和与系数无关）。若学生层预测变量也在班内变化，均值不能还原那些交叉乘积。人数也是逆方差权重仅在额外的噪声模型下成立，例如同方差且班内误差不相关；若有共同班级冲击，班级越大也消不掉它。系数相同不代表聚合前后的自由度、SE或调查设计相同。先标清“一个学生”还是“一个班”的目标，再说明使用哪种权重。
+
+来源：[The Effect，第13章 §13.4.1](https://theeffectbook.net/ch-StatisticalAdjustment.html)，课堂笔电与成绩示例；点估计等价条件是平方损失分解，不是软件运行结论。
+
+## 模拟比较时保持同一抽样世界、同一个检验
+
+要判断“只保留 X 两端能否估得更准”，在每次生成的同一份样本上分别用全样本和两端样本估计；报告各自相对设定真值的偏差、跨重复的估计量 SD，并另报模型给出的 SE。两端的 X 方差较大不保证斜率更精确：同方差简单回归的精度取决于离差**平方和**，不是保留者的方差。若真实曲线非线性，限制 X 支持还可能换掉投影目标，须先定义“真值”。
+
+若要给异质性做功效分析，应在每次重复中检验**处理×组别的差异**，不是检验任一组的主效应。固定有经济含义的差异求样本量，与固定可得样本量求可检测差异，是两种网格。注明模拟次数、成功拟合数与失败处理；报告拒绝比例及其 Monte Carlo 误差，跨过功效目标的相邻网格只给出近似区间，不是精确阈值。来源：[The Effect，第15章 §§15.3.1–2、15.4.2–4，表15.1–2](https://theeffectbook.net/ch-Simulation.html)，Agus两端回归、阅读训练性别交互例；未运行教材模拟。

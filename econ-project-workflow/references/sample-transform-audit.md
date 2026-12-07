@@ -37,3 +37,9 @@ ln需正值，ln1p只是数值精度改进并不扩大1+x的定义域。先区�
 `version`不锁第三方文件，adopath改变解析顺序；保存包来源、文件hash、依赖/插件/平台并用which核验。cwd不自动是master所在目录，capture不证明目录可写。compress保持精度与手动recast不同；collapse fast改变Break恢复保障，不证明更准。
 
 来源：[1739](https://www.lianxh.cn/details/1739.html)、1537；官方[version](https://www.stata.com/help.cgi?version)、[adopath](https://www.stata.com/help.cgi?adopath)、[compress](https://www.stata.com/help.cgi?compress)、[preserve](https://www.stata.com/help.cgi?preserve)。要求真实raw→结果链执行和语义断言，不把教学auto模板当项目复现成功。
+
+## 同一份原始数据的清洗分歧
+
+比较两套合理清洗规则时，除最终系数外，记录首次发生分歧的行键、字段及去留原因。例如日期自动转换造成的是标识符误读，不是缺失机制；应回到导入层比对原始字符串。清洗者间估计的离散度不等于固定规则下的抽样标准误。用缩尾或对数处理罕见大值以前，先说明政策问题是否关心原尺度总体均值：有限样本里能算出均值和方差，不能证明目标总体有相应矩；换成分位数或截尾结局就是改了目标。
+
+来源：[Huntington-Klein, *The Effect*，第23章](https://theeffectbook.net/ch-UndertheRug.html) §§23.3.3、23.6，图23.1。教材案例作方法说明，未运行示例或复现应用。

@@ -46,3 +46,9 @@
 抽签/政策offer的ITT与实际接受的LATE分账；实际接受和结局观测是两层不同选择。仅保留参保者、响应者或就业者可能破坏原分派可比性；无defiers与选择单调不是同一假设，IV不自动修复缺失结局或提供选择界限。需求结构斜率也不同于均衡点连线：外生供给移动若满足需求排除/分派与相关性，可提供需求方变异，不能要求所有供给因素一律固定。
 
 来源：Cunningham[第一版第7章](https://mixtape-1ed.netlify.app/07-instrumental_variables) §§7.2–7.3、7.6–7.8，以及[第1章](https://mixtape-1ed.netlify.app/01-introduction) §1.4和[第4章](https://mixtape-1ed.netlify.app/04-potential_outcomes) §§4.1.4–4.1.5，2026-10-15快照。以上是教材有条件概念及明确线性代数/二元分解整理；不是一般多IV异质权重定理、原应用或研究代码复现。工具/权重的玩具反例只检验该逻辑，不升级为完整证明。分派基础见[潜在结果参考](potential-outcomes-assignment.md)。
+
+## 把排除限制的偏离换成结果单位
+
+单一工具下，以同一控制集和方向定义总体简约式斜率 ρ 与非零第一阶段 π。在同质线性结构中，若工具与剩余误差正交，但允许绕开处理的直接斜率 γ∈[a,b]，则 β 的相容值为 {(ρ−γ)/π : γ∈[a,b]}。按数值大小排序端点，π 为负时不要照抄顺序。范围宽度为 (b−a)/|π|；γ 的范围需要制度依据，不是从第一阶段显著性读出的。样本斜率代入得到的范围没有自动的置信覆盖；对每个 γ 构造适当的区间并取并集是另一层工作，弱识别时条件区间本身也须有效。
+
+来源：[Huntington-Klein, *The Effect*，第19章](https://theeffectbook.net/ch-InstrumentalVariables.html) §19.3.4；另见 [Conley、Hansen、Rossi 作者稿](https://www.princeton.edu/~erp/erp%20seminar%20pdfs/papersspring09/Rossi%20paper%202.pdf) 的排除偏离模型及区间并集。教材案例作方法说明，未运行示例或复现应用。

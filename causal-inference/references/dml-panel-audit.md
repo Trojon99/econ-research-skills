@@ -23,3 +23,9 @@ CATE、预设组GATE、按预测排序GATES、路径效应和政策价值不同�
 在所查线性动态框架中，每期t需学习最终结果E[Y_m|X_t]，并对j>=t学习E[T_j|X_t]；再由末期向前剥离未来处理效应解矩条件。每期各做静态残差回归不是此算法。序贯外生性、残余处理变异和路径干预解释须明确；未来处理固定下的路径效应不等于自然自适应决策继续发生时总效应。
 
 传入前检查id/time顺序、等长组与缺期；groups不自动理解日历。所查API只用第一期X作异质性，后期作控制。不要把演示tests模块手工复制成默认部署方案。来源：[1577](https://www.lianxh.cn/details/1577.html)；[Lewis–Syrgkanis](https://arxiv.org/html/2002.07285) §2–2.2/Algorithm1；[官方DynamicDML](https://econml.azurewebsites.net/_autosummary/econml.panel.dml.DynamicDML.html) fit/cv/effect相关段。未审一般SNMM附录或运行包。
+
+## 效应排序与分组画像
+
+维生素 E 建议案例先按模型给出的服用概率差排序，再比较两端人群的基期特征。前者估计模型效应的分位数，后者描述谁被该模型排在两端；两者都不是个体潜在结果差的经验分布，也不是独立样本验证的组平均效应。不要以“多少预测值落在平均效应的置信区间外”检验异质性：那个区间刻画平均数估计的不确定性，不是个体预测带。报告排序曲线的不确定性；若解释为因果效应，另交代原始设计。
+
+来源：[Huntington-Klein, *The Effect*，第22章](https://theeffectbook.net/ch-TheEdge.html) §22.3.2、图22.7与表22.3；[Chernozhukov、Fernández-Val、Luo 作者稿摘要](https://arxiv.org/html/1512.05635v1) 区分排序与分类。教材案例作方法说明，未运行示例或复现应用。

@@ -49,3 +49,12 @@ psmatch2默认ATT、ATE显式；_weight在ties/k-NN和kernel有不同归一语�
 固定M近邻的普通n-out-of-n bootstrap不能默认有效；这不是一切PS估计/加权方法的禁令。Lin–Han所读arXiv v2的发散M结果另有IID、strong overlap、密度/支持几何及M速率限制；bias-corrected推断还需其光滑和估计率条件。不能将固定5邻居换个bootstrap标签就套用，也不直接推广到ATT、簇相关或任意估计PS。
 
 来源：Cunningham[第一版第5章](https://mixtape-1ed.netlify.app/05-matching_and_subclassification) §§5.1–5.3，2026-10-15快照，定义/有条件概念按教材阅读支持；[Stata AIPW](https://www.stata.com/manuals/causalteffectsaipw.pdf) pp1–5定向文档核查；[Lin–Han arXiv v2](https://arxiv.org/html/2410.23525v2) §§2–3、Assumptions3.1/3.2/4.1、Theorem3.3，发散M且Mlog(n)/n→0、log(n/M)/M→0，BC另需M/n^γ→0等文内条件。理论读的是v2非最终刊版全证明；未执行匹配或bootstrap。调整集依据见[因果图参考](causal-graphs-adjustment.md)。
+
+## 熵平衡：把要求相等的矩逐项列出
+
+若目标是处理组，在同一支持样本上列出每个约束函数及处理组目标均值，再核对归一化后的对照权重实际达到的矩。议员回复来信例对选区收入和黑人占比同时平衡一次与二次原始矩，对党籍二元指标只需一次矩（二次项等于自身）。两侧一次矩与二次原始矩都相同，按同一归一化定义的方差才随之相同。把未约束的交互、分位点或尾部实际画出来：相同均值可以是一组单峰、另一组双峰。不可行与“解存在但几乎由几个对照支撑”要分别报告；精确满足指定矩不是整个联合分布相同，更不是无隐藏混杂的检验。
+
+来源：[The Effect，第14章 §§14.4.2、14.6.2–3，图14.9–11](https://theeffectbook.net/ch-Matching.html)（R/Stata静态例，未运行）；[Hainmueller 2012](https://doi.org/10.1093/pan/mpr025)，原文摘要核对保证只针对预设矩，非全篇理论复核。
+## 核对“双重稳健”实际运行的步骤
+
+不要按函数名判断估计器。在[第14章的 R 例子](https://theeffectbook.net/ch-Matching.html)中，名为 `ipwra` 的函数估计倾向得分、按处理组得分范围修剪支持，最后返回两组归一化逆概率加权均值之差。该函数没有拟合分组结局模型；重抽样时重估得分也没有补上这一步。标注 IPWRA 或 AIPW 之前，应能从实现中分别指出处理模型、结局模型及二者如何进入最终对比，并重核修剪后的目标人群。这是静态代码核读，不是对软件包或教材其他例子的判断。
