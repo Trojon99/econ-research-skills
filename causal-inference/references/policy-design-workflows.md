@@ -27,6 +27,8 @@ When the user asks whether "group people by a baseline characteristic (health, r
 6. **Look for extra pre cohorts in an earlier panel** whose topical modules carry the same question (check local dictionaries/SAS layouts and data files). Note sample cuts or panel-break issues. With a single pre cohort, parallel trends cannot be examined.
 7. **State the estimand boundary.** Without an adequate ineligible comparison, group×post identifies only the difference in policy effects between groups, not the effect on the vulnerable group. A "not enrolled" outcome mixes completion and dropout. A non-refreshing panel confounds cross-cohort comparisons with attrition.
 
+When comparing a group gap across baseline cohorts, decompose on the same support and with the same cohort weights as the reported gap. For a stratum’s composition contribution `s × m` (group difference in stratum shares times the chosen reference rate), its two-period change is exactly `mean(s) × Δm + mean(m) × Δs`, where each mean is the midpoint of that cohort’s two periods. Compute the products within cohort before averaging. Multiplying separately averaged shares and rates can give a different answer; show the remainder if reporting that approximation. This is descriptive accounting, not evidence of a causal channel.
+
 ## Auditing a design that emerged from sequential narrowing
 
 When the user asks "are there problems?" or "would you design it this way?" about a signal reached through many exploratory steps, audit the whole delivered design, not just the latest module. Each step can look reasonable while their combination fails. Check these in order of consequence:

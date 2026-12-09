@@ -108,6 +108,8 @@ Keep documentation that explains external data or project conventions in `doc/`.
 
 Final figures/tables/reports belong under `data/output/`. Their machine-readable source datasets belong under `data/work/` when retaining them materially improves reproducibility or auditability.
 
+Before retrying an interrupted workflow, match unexpected outputs to the originating run and exact destination using write receipts or logs. A recent timestamp does not prove which run produced a file, and a matching receipt does not prove completeness. Verify content separately; leave files of uncertain ownership untouched.
+
 ## 6. From an open puzzle to a verified change
 
 **Explore before specifying.** For a surprising pattern, state the competing explanations and what observation would distinguish them. Inspect the closest existing table, figure or code path. If a denominator error and an economic change predict different patterns, say which comparison would tell them apart; a new regression is not the price of answering the question. A useful endpoint is a better question. In the existing decision log, distinguish a rejected explanation from an analysis never attempted; record why a dropped path would or would not be worth reopening.
