@@ -22,6 +22,15 @@ When full text is available, learn at four levels without imitating surface lang
 
 Before using a benchmark, write a short role map for the target passage. Match functions and ordering, not sentence templates, signature phrases, paragraph counts, or the benchmark's substantive claims. A benchmark may guide only the portions for which the user has supplied the necessary evidence.
 
+## Benchmarking against close papers
+
+When the user asks how similar papers are organized, or to make the paper or its abstract look like them, use the closest papers on the same question rather than the canonical list below.
+
+1. Find supplied full texts first: the project's literature folders and source-document caches, then papers already cited in the manuscript's `.bib`. For a missing classic, use a public working-paper version only when the user authorizes outside retrieval, and record which version you read; journal versions may number sections differently.
+2. Extract with `pypdf`, page by page: section headings (short title-case lines without trailing periods, or numbered `1.` / `I.` lines), exhibit captions (`^(Table|Figure) [A-Z]?\d`) with their page, and the abstract (text between "Abstract" and JEL/Keywords/Introduction). Spot-check any paper whose headings come back empty; unnumbered headings need the short-line heuristic.
+3. Tabulate, for each paper: section order, where the descriptive statistics table sits and how it is split (treatment vs control, by period), where robustness and mechanisms sit, abstract word count and how many numbers it contains.
+4. State the common pattern and every place where the draft departs from it, then propose an old-section → new-section map with the exhibits each new section carries. Save the comparison as a review document in the project, then apply the restructuring in a new version.
+
 ## Reduced-form benchmarks
 
 ### Duflo (2001), "Schooling and Labor Market Consequences of School Construction in Indonesia"

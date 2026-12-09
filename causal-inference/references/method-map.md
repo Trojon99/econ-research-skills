@@ -67,13 +67,19 @@ Core assumptions commonly include:
 
 - parallel trends for untreated potential outcomes over the relevant period;
 - no anticipation before treatment;
-- stable treatment definition and sample composition;
+- stable treatment definition and sample composition: check the grouping variable's time subscript before calling the four cells two cohorts. For a national reform × current access, explain which option each group gains before discussing take-up. Ask whether moving people between groups could produce the estimated sign even if nobody changed their outcome. Inspect gross flows in both directions when panel data permit: stable net access can conceal selective swaps. On the same pre/post-observed sample, contrast current grouping with grouping fixed before announcement; the latter estimates a baseline-access contrast, not the effect of actual receipt, and still requires parallel trends;
 - no interference/spillovers that contaminate controls;
 - no other differential shock coincident with treatment unless separately addressed.
 
 Check level versus log scale and whether the parallel-trends claim is scale-sensitive.
 
 Pre-treatment coefficients can reveal some violations but non-rejection does not establish parallel trends.
+
+### Historical-panel DID contrasts
+
+1. Take the unrounded group × post coefficient and its variance from each panel's fit to the **same outcome**. Reconcile the estimation sample against its group-by-period counts first: comparable row totals can hide a switch from all risk periods to resolved events.
+2. Define `D = b_policy − b_historical`. If the two sampling errors are independent, set `V = v_policy + v_historical`, where each `v` is the squared design-appropriate SE. For separate cluster-t fits with residual degrees of freedom `df_j`, a Welch–Satterthwaite approximation uses `df = V² / Σ(v_j² / df_j)` and interval `D ± t(.975, df) × sqrt(V)`. If people or sampling clusters overlap, estimate the cross-panel covariance in a joint fit or paired cluster resampling; the variance then includes `−2 Cov(b_policy, b_historical)`. If dependence cannot be estimated, label the difference descriptive rather than assuming independence.
+3. Label this a sampling interval for the difference between two observed DIDs. Even a precise difference cannot separate a policy from a group-specific shock unique to its period. If the interval includes both zero and substantively important differences, describe it as inconclusive about whether the panels differ, not as evidence of equivalence.
 
 ## Staggered-adoption DID and event studies
 

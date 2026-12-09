@@ -40,6 +40,8 @@ Ask:
 7. **Feasibility:** Can the largest uncertainty be tested before major investment?
 8. **Audience:** Which economists would update, and why?
 
+For a claim about protection during a transition, start with the pre-policy population at risk. Cross the subsequent transition (changed/stayed) with the protection outcome (retained/lost); keep unknown endpoints explicit. Estimate all four joint probabilities on the same denominator and identify which cell accounts for the aggregate change. A decline in “changed and lost” need not mean more people “changed and retained”: fewer transitions, replacement coverage or differential observation can give a different economic interpretation. Do not infer individual counterfactual moves from net cell changes. If the distinguishing cell is too imprecise, report a useful decomposition, not a demonstrated mechanism.
+
 State the strongest objection before endorsing the claim.
 
 ## Repair Weak Claims
@@ -60,6 +62,28 @@ Use this structure:
 > The closest literature establishes **X** under **Y**. It does not yet establish **Z**. The proposed project uses **A** to distinguish or estimate **B**. If credible, this changes **C**.
 
 Fill every element with source-backed content or label it as inference or unknown.
+
+## Answer "What Is Our Contribution?"
+
+When the user asks what the project contributes, answer with these parts in order:
+
+1. **One main contribution, or a short set of candidates when still exploring.** Use the provisional-claim structure. A levels-to-dynamics extension is only a candidate: explain what economically distinct pathways or accumulated outcomes it separates and what interpretation changes. Opposite-signed coefficients in different selected samples do not by themselves decompose or reconcile an aggregate level effect.
+2. **Secondary contributions.** Mark these as not the selling point.
+3. **What cannot be claimed.** List mechanisms, concepts and data or design features that the closest papers already own. A mechanism named in the closest paper's abstract cannot be claimed as new.
+4. **Strongest objections.** These usually include scoop risk from the closest authors, comparison-group confounding, and specification-dependent magnitude.
+5. **Decision and target outlet.** Give the decision and the realistic outlet tier, with the uncertainty stated.
+6. **Draft contribution sentence.** Give one draft English introduction sentence.
+
+If the user asks to record the contribution, save the full statement in the project's own records (for example its log and briefing document) and keep any persistent note to a short pointer.
+
+## Verify the Closest Paper Before Proposing Extensions
+
+1. Inspect the empirical specification, variable definitions, secondary outcome tables and appendices—not just the abstract or headline result. A proposed employment, health or alternative-choice extension may already be present outside the main table.
+2. Compare treatment-group clocks explicitly: contemporaneous/time-varying versus fixed baseline status, whose exposure is measured, and whether individuals can switch groups. Compare the policy calendar with the outcome/event clock; shared variable names do not establish an identical design.
+3. Preserve the exact operational zero category and unknowns. Do not turn “does not meet the qualifying coverage definition” into “has no insurance,” or a parent's coverage into the child's actual coverage; these shortcuts change the implied counterfactual.
+4. Distinguish a panel's starting year from entry into education or another economic state. Moving the observation start does not reset individual duration or eliminate completion; an entry-cohort restriction changes the population.
+5. Separate contribution from supporting diagnostics. Exposure switching or a better control-group description strengthens interpretation, but becomes a substantive contribution only if it distinguishes an important mechanism or changes an economic conclusion. Post-policy group splits remain descriptive unless their selection is identified.
+6. If new source reading contradicts an earlier novelty claim, correct the claim before writing the summary. State the source version and page/table; do not silently promote an author manuscript into a verified final publication.
 
 ## Reach a Decision
 

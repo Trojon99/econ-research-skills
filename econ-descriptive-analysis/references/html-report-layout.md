@@ -108,6 +108,20 @@ On narrow screens:
 - do not shrink link text until it becomes difficult to tap or read;
 - preserve the same section order.
 
+## Verification and acceptance reporting
+
+Run these checks inside the generator, after the build:
+
+- parse the HTML;
+- confirm IDs are unique and every nav link resolves to an anchor;
+- confirm the expected numbers of images and tables;
+- confirm there are no external resource links;
+- confirm each embedded image is byte-identical to its source.
+
+Test the search logic without a browser by running the inline script under Node with a minimal mock DOM. The mock needs an input object with listeners, an array of `.report-item` stand-ins, and a no-results element. Assert three behaviours: filtering, the no-match message, and Escape restoring everything. Wrap the page script in a block scope so the mock's identifiers do not clash with it.
+
+These checks do not replace rendered-browser acceptance. Record rendering, mobile layout, real search interaction, and console/network checks separately in a validation JSON. Mark each as PASS, NOT_RUN or BLOCKED, with the exact blocker. Never report a check that did not run as passed.
+
 ## Visual consistency
 
 The navigation card should visually match the report rather than resemble a website application toolbar. Prefer:

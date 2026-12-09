@@ -1,6 +1,6 @@
 # Literature verification and current-method refresh
 
-Use this protocol to keep causal-method advice current and bibliographically reliable.
+Use this protocol to keep causal-method advice current and bibliographically reliable. For an established design, start with the relevant section of the [curated method reading map](method-literature.md); its dated snapshot is a discovery aid, not confirmation of a paper's current status.
 
 ## Source hierarchy
 

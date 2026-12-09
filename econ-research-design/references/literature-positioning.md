@@ -57,6 +57,8 @@ Compare the proposed project to each closest paper on:
 - counterfactuals enabled;
 - external-validity boundary.
 
+For theory comparisons, align the timing, which agents choose which margins, information and feasible transfers, equilibrium concept, and welfare benchmark before declaring a conflict or extension. Compare the same object: an individual or side-specific deviation from a weighted welfare optimum can coexist with excess investment of the joint profile under a Pareto criterion. Distinguish an example or existence result from a characterization or a claim about every equilibrium. Read the relevant proposition, assumptions, and benchmark in the closest full text when accessible; a similar headline or abstract alone does not establish that one paper overturns the other.
+
 Ask whether the proposed contribution survives after removing the words naming the country, dataset, policy episode, and method. If not, require a clearer change in what economists learn.
 
 ## Use a Relative Literature Map

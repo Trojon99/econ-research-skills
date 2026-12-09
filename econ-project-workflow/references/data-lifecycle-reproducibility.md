@@ -56,6 +56,9 @@ Prefer deterministic outputs given the same intended inputs and code.
 - Put machine-specific absolute paths in configuration/entrypoint code, not throughout substantive modules.
 - Log major stages and failures.
 - Do not rely on undocumented working-directory state, object state from a previous interactive session, or implicit sort/index order.
+- For public-use microdata acquisition, distinguish file-format compatibility suffixes from release currency. An older `_v13` Stata file may coexist with a corrected unsuffixed DTA; verify the official current download link and release notes, and record Last-Modified and hashes rather than selecting on suffix alone.
+- Validate compressed archives through end-of-stream/CRC, not just HTTP success or Content-Length. A provider-hosted gzip can itself be truncated while matching its advertised size; retain failure evidence and try the independently published official ZIP, then verify its CRC and native statistical-software readability.
+- For fixed-width conversion, derive column positions, string identifiers, implied decimal scales and sentinel handling from the matching official layout. Compare raw-record samples and file dimensions with native-software reads; file extension changes and plausible summary statistics do not establish a correct conversion.
 - Make order-sensitive panel/sequence operations explicitly sort/index data before using lags/leads or analogous operations.
 - Keep coarse progress messages for long jobs so failures can be localized.
 
@@ -75,6 +78,8 @@ For a file produced in one language and consumed in another, document:
 Prefer portable formats only when they preserve the required semantics. Do not sacrifice labels, precision, or type information without documenting the conversion.
 
 ### Reconciling a panel estimate across programs
+
+Choose a consequential transformation or estimate, not a quota of languages. For an independent implementation, start from the stated definition rather than translating the original code line by line. Name the upstream object both versions share: matching results from the same cleaned panel leave its construction unchecked. Compare identifiers and counts exactly, and state a tolerance suited to the quantity and numerical method before comparing estimates. This narrows [Cunningham's cross-language audit](https://github.com/scunning1975/MixtapeTools/blob/9163a2e791db841870571598a70aaf6accd816f1/personas/referee2.md): different software can reveal different defaults, but does not guarantee independent errors.
 
 Before replacing a working implementation, retain one small reproducible specification from the original program. For each implementation export the sorted **keys of the rows actually estimated**, the outcome and treatment coding, weights and their meaning, fixed-effect dimensions, omitted levels, cluster IDs/counts, coefficient labels, estimates, SEs, and interval degrees of freedom. Matching row counts do not prove that the keys match. A panel index is not a uniqueness check; if two records share an entity and date, resolve their economic unit before fitting either model.
 

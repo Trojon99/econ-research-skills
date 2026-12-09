@@ -175,6 +175,8 @@ For QALY/health-state valuation, first ask whether the target is a utility scale
 
 Do not import WTP interpretation into TTO/SG mechanically. When valuing instruments such as EQ-5D, verify the protocol and current value-set methodology relevant to the jurisdiction before recommending an estimator or elicitation format.
 
+For mortality trade-offs, distinguish the value of a statistical life (VSL), marginal WTP per unit reduction in one's mortality probability, from a deterministic trade-off between lifetime duration and quality or living standards. For a VSL explanation, add up small probability reductions to one expected death averted, then add up WTP; do not describe the result as the price of an identifiable life. Do not convert VSL into a large-change welfare weight without an explicit utility mapping. In a stated-choice policy application, distinguish own-life choices, predictions of what others would choose, and actual preferences over how to allocate resources across people; only the last directly asks about social trade-offs. Keep a survey-informed calibration range separate from a statistical confidence interval.
+
 ## 14. Minimum audit template
 
 When reviewing a preference study, answer:

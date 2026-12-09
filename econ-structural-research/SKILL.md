@@ -25,6 +25,20 @@ Use the user's current materials and project instructions first. Read relevant f
 
 Tool names here refer to Hermes capabilities. On another assistant platform, use its equivalent permitted file-reading, source-retrieval, and code-execution tools; do not invent unavailable tool APIs.
 
+## Paper-based learning
+
+Use this skill also when the user studies a paper to learn structural or macroeconomic modeling. Follow this sequence before treating the project as an estimation or replication assignment:
+
+1. Read the project's purpose note, paper materials, and latest preparation records. If asked to understand an existing project, consult earlier project notes or discussion records when available; folder contents reveal implementation state, not necessarily the user's learning objective. Separate user-confirmed goals from your interpretation.
+2. Establish whether the deliverable is learning, replication, or original research. For learning projects, keep understanding primary and use replication as a teaching tool; do not silently turn the project into infrastructure work or a new-paper extension.
+3. Anchor each lesson in a concrete paper question, equation, figure, or code block. Explain the economic intuition first, then notation and assumptions, then the data or computational implementation. Do not assume prior mastery of dynamic programming or structural estimation.
+4. Add prerequisites as needed: intertemporal consumption and saving, uncertainty and insurance, dynamic programming, lifecycle decisions, labor and human capital, then identification and counterfactuals. For a lifecycle paper used to enter macroeconomics, explain the connection to quantitative macro without equating a household partial-equilibrium model with a full macro model or requiring DSGE training before starting.
+5. Build a simplified model one mechanism at a time when computation is requested. Label teaching assumptions and synthetic exercises explicitly; do not present their outputs as paper estimates. Map the simplified objects back to the paper before adding complexity.
+6. Check progress through explanation and prediction: can the user explain why a modeling choice is needed, what evidence constrains it, and what changing an assumption should do? Keep reading comprehension, code execution, numerical verification, and independent modeling ability distinct; a successful run alone does not establish understanding.
+7. Continue accessible theory and paper interpretation while data or compiler preparation is blocked. Report those blockers for the replication track without making full replication a prerequisite for learning.
+
+Preserve the user's choice of pace and eventual research direction. Offer the next manageable lesson rather than repeatedly producing a full syllabus when the user is only confirming the project's purpose.
+
 ## Procedure
 
 ### 1. Specify the economic object
@@ -51,7 +65,9 @@ Specify likelihood or moments, weighting, sample construction, estimation target
 
 Separate primitives, solver, measurement/moment mapping, estimation, validation, and counterfactual code. Use `terminal` or `execute_code` for calculations and real execution, not mental arithmetic or fabricated outputs. Record source code version, sample, configuration, software versions, grid, tolerances, optimizer settings, and seeds. Preserve existing entrypoints unless an authorized change is necessary.
 
-Validate feasibility and budgets, Bellman or first-order conditions as appropriate, probability and distribution normalization, equilibrium and accounting residuals, and boundary behavior. Treat corner solutions with the appropriate conditions rather than demanding interior equalities. Test grid refinement, interpolation, tolerances, initial values, simulation size, and economically meaningful limiting cases or simpler benchmarks. Independent residual checks must test the computed solution, not merely repeat the solver's stop flag. Save failed convergence and optimizer diagnostics; never label an unconverged or infeasible run as an estimate. For stochastic approximations, report the applicable error criterion rather than imposing irrelevant exact residual tests.
+Audit the equations before accepting solver output. Starting from the written specification, map each condition to its code block and check for missing conditions as well as incorrect ones. On the returned solution, independently evaluate feasibility, budgets and accounting identities, Bellman or first-order conditions, probability and distribution normalization, market clearing, and boundary behavior as applicable. Independent residual checks must test the computed solution, not merely repeat the solver's stop flag: report the economic residual separately from the solver's stopping statistic (such as the change between iterates), and do not relax either acceptance criterion to pass a run. Use the applicable one-sided or complementarity conditions at corners rather than demanding interior equalities, and report the applicable error criterion for stochastic approximations rather than imposing irrelevant exact residual tests.
+
+Test grid refinement, interpolation, tolerances, initial values, simulation size, and economically meaningful limiting cases or simpler benchmarks. Save failed convergence and optimizer diagnostics; never label an unconverged or infeasible run as an estimate. When revising a baseline, say whether the equations changed, only parameter values changed, or only the numerical method changed. If several changed together, do not attribute the output difference to one change without a separating run.
 
 ### 7. Validate economic implications
 
@@ -88,7 +104,7 @@ Before claiming completion, check that the research question and model objects a
 
 ## Optional applied reference
 
-Load `references/evidence-to-equilibrium.md` on demand for reduced-form evidence, structural identification and equilibrium closure. This reference distinguishes tutorial reading, primary-source checks and unexecuted software; it does not establish numerical validation.
+Load `references/evidence-to-equilibrium.md` on demand for reduced-form/structural integration, sufficient-statistics boundaries, spatial identification moments, or open/closed-city counterfactual closure. This reference distinguishes tutorial reading, primary-source checks and unexecuted software; it does not establish numerical validation.
 
 ## Model onboarding
 
@@ -97,7 +113,7 @@ For a minimal data-to-model onboarding map, toolkit scope and closure choices, a
 ## Topic-specific model and panel references
 
 - `references/spatial-equilibrium-implementation.md`: load for this topic; retain its model, reading-scope and implementation boundaries.
-- `references/dsge-solver-audit.md`: load for this topic; retain its model, reading-scope and implementation boundaries.
+- `references/dsge-solver-audit.md`: dynamic-model equation audits, distinguishing residuals from iterate changes, and tracing specification or parameter edits; includes continuous-time checks only where applicable.
 - `references/production-function-identification.md`: load for this topic; retain its model, reading-scope and implementation boundaries.
 - `references/frontier-efficiency-audit.md`: load for this topic; retain its model, reading-scope and implementation boundaries.
 - `references/discrete-choice-identification.md`: load for this topic; retain its model, reading-scope and implementation boundaries.

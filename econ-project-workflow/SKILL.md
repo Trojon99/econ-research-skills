@@ -45,7 +45,7 @@ project_root/
 └── log/
 ```
 
-Read `references/project-structure.md` when creating, reorganizing, or auditing a project repository.
+Read [project structure and orchestration](references/project-structure.md) when creating, reorganizing, or auditing a project repository, and for moving from exploration to a bounded change, independent review or sign-off. An open research question need not become an implementation task.
 
 Keep these meanings stable across languages:
 
@@ -140,6 +140,18 @@ Check, when relevant:
 
 Do not silently discard unexpected join states, duplicate keys, failed assertions, or malformed objects just to let the pipeline continue.
 
+## Survey timing and measurement audits
+
+Before constructing survey outcomes or matching policy exposure, map panel labels, interview dates, reference periods, and released observation frequency separately. Verify each key variable's question wording, universe, time anchor, official recodes, and missing/imputation treatment; a person-month row does not imply every attached variable was measured monthly. Distinguish documentation-level availability from what the project's actual extracts retain. When combining survey generations, establish a substantive crosswalk before appending: matching variable names or labels is not evidence of identical measurement.
+
+For retrospective panels, spell-based coverage/enrollment, survey redesigns or irregular household payments, read [survey timing and measurement](references/survey-measurement.md); it includes SIPP reference-period mapping and a CE expenditure-window feasibility recipe.
+
+For family-transfer studies, audit the paying unit, recipient, purpose, and reference window independently. A parent-child ID cannot split a pooled kin contribution, and linking medical costs in a particular wave cannot date a cumulative transfer. For NLS public cohort archives, inspect the bundled question index and codebook before streaming selected columns from the compressed CSV; keep enrollment skips, confirmed nonattendance and missing dollar amounts separate.
+
+## Reuse the existing implementation for similar requests
+
+For follow-up analyses and figure revisions, first locate and read the script that produced the closest prior result. Prefer a small in-place edit or an option in that script over a near-duplicate new script. Reuse validated summaries for display-only changes and run only the affected stage; preserve prior outputs when needed by choosing a separate output name rather than copying the implementation.
+
 ## Optimize the expensive operations
 
 Focus optimization on operations that materially affect runtime or memory:
@@ -159,7 +171,7 @@ Identify the language/tool from the files, request, or existing repository conve
 
 ### Stata
 
-Read `references/stata.md` whenever the project uses `.do`/`.ado` files, Stata commands, Stata merges/weights/macros, or the user requests Stata implementation. Apply the Stata-specific performance and code-style rules in addition to this generic workflow.
+Read [Stata execution and audit](references/stata.md) whenever the project uses `.do`/`.ado` files, Stata commands, Stata merges/weights/macros, interactive follow-ups or clean reruns, or the user requests Stata implementation. Apply the Stata-specific performance and code-style rules in addition to this generic workflow. Choose the execution path within the authorized task: use a named interactive session when the previous result determines the next question, a fresh batch for a reproducible exhibit, and both for an interface-parity test. A numerical match is an execution result; whether the manuscript describes the implemented sample and estimator is a separate review.
 
 ### Python, R, Julia, or mixed-language projects
 
@@ -179,6 +191,8 @@ Default project contract:
 
 When the user asks for a figure/result review HTML, read `references/figure-review-html-benchmark.md` and use `assets/figure-review-template.html`. The report should evaluate the empirical role and interpretation boundary of each figure, not merely display an image gallery.
 
+For user-requested figure filename numbering, maintain a stable old-name/new-name registry separately from graph-source filenames. Reset IDs in each thematic subfolder, retain descriptive stems, and append new figures rather than renumber existing IDs. Update current figure manifests and prose references; preserve historical audit records as historical records. Integrate finalization into both the main pipeline and independent redraw entrypoints, including any validators that resolve output paths. Test dry runs, repeated runs, append behavior and redraw replacement on a temporary filesystem, then verify all renamed images retain their hashes and source summaries are unchanged. Consult repository rules for project-specific details. Before appending new rows to registries, assert that every source file the numbering tool requires exists, for example both the `.csv` and the `.dta` behind each figure. The registration step writes some registries before the tool validates sources, so a missing source leaves partial rows. If registration fails midway, remove only the rows just appended, using the same reader and writer the step used. Then confirm that all registries again have equal length before retrying. Before any global finalizer write, independently compare the recursive PNG inventory with registered target paths: a dry run that discovers only immediate child folders can report zero renames while apply later fails on unregistered nested legacy figures, after rewriting registries. Stop that global step and retain local numbering when unrelated legacy entries would require repair; preserve and verify backups of every registry/index that apply can touch.
+
 ## Research article intake
 
 When forwarded articles need reading, critical synthesis, knowledge-base filing or promotion into reusable skills, read [the article-intake protocol](references/research-article-intake.md). Verify reception, source coverage, execution placement, canonical storage and any authorized GitHub publication separately. Prefer existing subject notes and natural parent skill references; preserve private local overlays.
@@ -195,7 +209,29 @@ Keep workflow implementation separate from methodological judgment:
 
 If a coding request reveals a causal-identification or research-design problem, surface it and route the substantive issue to the appropriate skill rather than solving it through code architecture alone.
 
+## Packaging existing empirical evidence before drafting
+
+1. Start with the named reports as locators. Build a question → required evidence → artifact and row key → verification status → remaining gap table. Distinguish output inspected, report only, conflicting definitions or versions, confirmed not run, and not identifiable. A bounded search with no hit means *not located*, not *never run*. Reports quoting the same upstream table are one source.
+2. Trace each headline from sample flow through raw cells to the fitted contrast. Join by explicit sample, outcome, clock, specification and variance method—not rounded coefficient or row order. Keep starting N, outcome-known N, joint-known N and fitted N separate; adjustment does not imply a joint-known sample. Recalculate the raw contrast from unrounded cells, and label reading a stored estimate, recomputing aggregate arithmetic and refitting a model separately.
+3. Audit a proposed missing specification against the generating equation **and the contrast actually saved**. A fully interacted model may contain the requested regressor but report a between-strata difference, not the common coefficient from a model allowing only stratum-specific time shifts. Explain which substantive alternative the requested comparison distinguishes before proposing a fit.
+4. For a revision of a sealed release, take the plotting rows from the named archive and record its hash; do not silently substitute a newer working CSV. Give the reader one entry document linking each research question to its exhibit and exact-value table. If positioning against literature is requested, pair each closest paper’s population, starting clock and measured outcome with the specific exhibit that adds information; distinguish a version/page checked directly from a claim inherited from a prior audit.
+5. Check figure semantics before sealing. Draw a monthly path from every measured month, not from a landmark table; if its endpoint and the headline rate differ, use one actual cell to explain both denominators. For a linear decomposition fitted on identical rows, weights and regressors, verify mutually exclusive event counts and unrounded component coefficients sum to their respective totals. Put progressively stricter, overlapping outcomes in a separately labeled panel: they are not additional contributions. Carry through the source intervals; two marginal intervals are not a test of their difference.
+6. Verify the release from inside the finished ZIP, not the staging folder: use `ZipFile.testzip()`, resolve entry-document links against member names, compare `sha256(z.read(member))` with the manifest, and inspect the rendered figures with their notes. Give archived scripts project-relative member names and use the same names in the manifest — an absolute build path can survive packaging even when the entry document opens. Preserve the prior release. If the user asked for materials only, stop after acceptance; do not draft a paper or run a candidate regression.
+7. When asked what a package contains, open that exact release read-only. Start with what changed versus what was reused, then walk through contribution → sample and headline → what the figures distinguish → which explanations remain unsupported. For each, name the file to open and the question it answers. Group provenance files separately instead of listing every member. Say explicitly whether the archive supports checking stored estimates and redrawing aggregates or also contains the inputs needed to refit from scratch.
+
+## Bounded diagnostic estimation rounds
+
+For diagnostic estimation rounds, inventory and reuse before estimating: record the code/table paths, file versions, actual outcome horizon, risk set, comparison, restrictions, weights, controls, fixed effects and inference. Separate a previously approved main model from the newest exploratory module; neither a recent filename nor an old significant result authorizes changing the current design. If competing designs remain genuinely unresolved after retrieval, ask one targeted choice rather than silently selecting a comparison or treating ambiguity itself as evidence that the data fail.
+
+Freeze the requested common horizon and definitions before viewing new estimates. Produce the origin-by-destination table and missingness/support ledger first, then run only the authorized core estimable outcomes. Do not change months or populations to obtain a sign or significance, and do not automatically add robustness families. Report complementary outcomes as one margin rather than independent findings.
+
+Apply stop rules at the affected outcome or design level: identify exactly what is blocked by measurement, identification or precision, and preserve feasible authorized work without pretending a proxy is the requested measure. A measurement blocker for one margin (for example, intensity) does not itself establish that other transitions are infeasible. When stopping before estimation, label the deliverable a diagnostic stop, list omitted estimates explicitly, and do not claim to have assessed coefficient precision from counts alone. Close with the requested research decision, distinguishing descriptive transition information from credible policy effects; successful file validation is not causal-design validation.
+
 ## Default review behavior
+
+For a project-memory or handoff question, audit the existing record before assessing the research. Read the current-status opening and the latest decision-log entries, then follow the links for the main result and its most important diagnostic. Look for exhibits outside the latest package: absence from a figure atlas does not mean a diagnostic was never run. If the user asks to make progress durable and the evidence exists but is buried, patch the existing status opening with the verified result, its interpretation limit, the evidence link and the next decision. Put the rationale in the decision log; label a proposal as discussed, approved or executed according to the record. A handoff passes when a reader without the chat can find the evidence and tell what is **not** authorized to run. Do not create a second overview or reopen estimation just to document progress.
+
+For a research progress assessment, assess progress toward a publishable contribution, not readiness for an adviser meeting. Lead with the strongest claim the evidence currently supports, what it adds relative to the closest work (or what remains unverified), and the single unresolved issue most likely to change the paper's prospects. Recommend the comparison or analysis that would discriminate between the competing interpretations. Treat adviser feedback as a way to resolve that issue, not as the deliverable unless a presentation was requested.
 
 When reviewing an existing research project:
 

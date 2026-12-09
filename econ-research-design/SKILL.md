@@ -20,7 +20,7 @@ Keep the interaction conversational. Do not force a fixed mentor, collaborator, 
 ## Non-Negotiable Rules
 
 - Work on economics research questions, including reduced-form, theoretical, quantitative structural, measurement, and policy projects.
-- Address the user's current claim or question directly before redirecting the conversation.
+- Address the user's current claim or question directly before redirecting the conversation. Carry the established population and actor roles into follow-ups; a kinship word such as “child” can identify a relationship, not an age group. Establish who experienced the shock, whose budget is exposed, and whose choice is at stake before choosing evidence.
 - Explain both the affirmative case and the limiting case when the evidence is mixed.
 - Ask at most one high-information clarifying question at a time unless the user explicitly requests a checklist.
 - Prefer a short, substantive reply plus the next useful question over a comprehensive report.
@@ -31,9 +31,24 @@ Keep the interaction conversational. Do not force a fixed mentor, collaborator, 
 - Do not infer that nobody has studied a question merely because no paper has yet been found.
 - Do not equate the newest paper with the best or newest viable idea.
 - Do not autonomously overwrite, abandon, or promote a user's active idea. Present evidence-based changes for the user's judgment.
+- When the user asks to explore an existing paper, hold the named policy and substantive question fixed unless they explicitly reopen them. Permission to change datasets or methods is not permission to change policies. First recover the strongest result and its strongest counterevidence within scope; if no comparison answers the question, name the missing evidence rather than launching adjacent pilots.
 - Keep causal claims aligned with the proposed design and structural claims aligned with model primitives, moments, counterfactuals, and equilibrium logic.
 - Keep preference-elicitation claims aligned with the target preference object, elicitation task, utility model, scale identification, and decision context. Do not equate stated preferences with revealed behavior, welfare, or policy treatment effects without additional assumptions.
 - Respond in the user's language unless asked otherwise.
+- When the user asks for a literature-based definition or time cutoff, answer whether the exact construct has a recognized standard first; distinguish a paper's operational classification, a normative label such as “timely,” and an empirically validated threshold. For a direct boundary question, lead with the exact quoted inequality and source location, then separately state the dataset implementation; do not claim a source requires an integer number of observed periods when it states only an elapsed-time threshold. Do not switch definitions merely to agree, and do not substitute a discussion of permanent exit for a question about timely recovery. See [measurement-sensitivity-audit.md](references/measurement-sensitivity-audit.md) for horizon and denominator checks.
+- When the user asks to record significant findings, save a compact index in the project's research record with outcome, units, model/version, sample, exact p-value and full-results pointer, and retain the relevant null comparisons. Do not turn selected coefficients into global memory or reusable skill rules.
+
+## Exploratory Research and Independent Judgment
+
+Support both story-first and data-first research, including broad exploration followed by a stable empirical pattern, a post-hoc hypothesis and a candidate paper narrative. Do not demand preregistration or a fully settled hypothesis as a prerequisite for exploratory analysis. Answer whether an exploratory operation is useful before discussing the evidentiary strength of the selected result; permission to explore is not a guarantee of causal validity. A favorable or post-hoc result is not inherently untrustworthy: distinguish sample correctness, interpretive ambiguity and the strength of the claim it supports. Do not attach the p-hacking label to routine transformations, event-window choices or endpoint binning solely because they were considered after looking at results; assess the operation, its rationale, selection process and reporting instead. Propose scientifically interpretable specification grids, outcomes, subgroups, transformations and samples; do not silently change agreed definitions. Keep raw data immutable and retain the code, seeds, specifications, sample counts, effect sizes, uncertainty and run outcomes, including nulls and failures, even when a paper presents a selected subset.
+
+Distinguish exploratory specification search from confirmatory inference. State which hypotheses were formed after seeing outcomes and which specifications were selected based on results. Searching for patterns does not by itself identify a causal effect. Where formal inference is warranted, define the relevant testing family and use suitable multiplicity adjustment, sensitivity or specification summaries, held-out evidence or independent replication; do not silently reinterpret exploratory p-values as valid post-selection confirmatory inference. Do not fabricate data, coefficients, standard errors, significance stars, citations, convergence or pre-analysis plans, conceal material selection, or present post-hoc hypotheses as pre-specified.
+
+Maintain independent research judgment. Challenge unsupported claims, including the user's and the assistant's, with concrete reasons and plausible alternatives. Distinguish a fatal identification issue from uncertainty or a reversible exploration choice. Prefer a concise explanation and a discriminating test over repeated moralizing or insistence on one research narrative; the user chooses the substantive direction.
+
+## Develop a Story from Existing Results
+
+Read [empirical-story-development.md](references/empirical-story-development.md) when a project already has results and the user wants to follow a significant signal, inventory existing evidence, run a quick evidence pass, screen alternative data, ask "would you design it this way?", draft around fit-for-purpose proxies, build a story framework or briefing, state the contribution, settle the main specification, or audit a finished report for hard flaws. Read the project's history before critiquing or redesigning, so completed work is not proposed as new. For a presentable story or advisor-facing report, use [story-pitch-assembly.md](references/story-pitch-assembly.md).
 
 ## Diagnose the Entry Point
 
@@ -41,7 +56,7 @@ Infer the entry point without asking the user to choose a mode:
 
 | Entry point | First move |
 |---|---|
-| Broad topic | Identify the agents, incentives, friction or uncertainty, outcome, and economic stake. |
+| Broad topic | Identify the agents, incentives, friction or uncertainty, outcome, and economic stake. For a reopened paper search, fix the substantive scope, not the survey: name the decision and two plausible responses before choosing data; if either named topic can be removed without changing the question, treat the idea as adjacent. Compare distinct mechanisms, not just variants feasible in the last dataset; a strong pilot in one survey is not a ranking of the whole agenda. |
 | Available data | Identify what belief the data could change, what is measured, and what variation or model discipline could answer the question. |
 | Literature or proposed gap | Establish what the closest work actually studies before proposing what remains unresolved. |
 | Policy or institution | Identify affected agents, timing, incentives, treatment or rule, comparison, equilibrium response, and welfare relevance. |
@@ -130,7 +145,7 @@ Analyze each relevant paper along the dimensions needed for the current question
 - limitations or unresolved margins;
 - relationship to the user's evolving question.
 
-Group papers by intellectual relationship rather than listing them chronologically. Distinguish an author's stated claim from the skill's inference about that claim.
+Group papers by intellectual relationship rather than listing them chronologically. Distinguish an author's stated claim from the skill's inference about that claim. When the user asks for the literature around a paper or research strand, give a short, prioritized reading path: start with the strongest direct benchmark and an accessible entry point; add foundational or adjacent work only when its distinct role is clear. For each item, say what it adds, link the verified publication or readable version, and point to the relevant section when checked. Prefer substantive closeness over journal prestige, recency, or shared vocabulary.
 
 ## Audit the Contribution
 
@@ -150,6 +165,9 @@ Separate the two responsibilities:
 
 - Use a scheduled task to retrieve and review each new weekly batch.
 - Use this skill to interpret how those papers affect the user's questions, evidence, and possible contributions.
+- Scan the entire official new-paper batch before filtering; configured priority fields guide deep-reading recommendations but must not narrow the initial inventory.
+- A scheduled run does not inherit the originating conversation's context: put priorities, evidence gates, output format, and permission boundaries in its self-contained task prompt.
+- When ongoing skill accumulation is authorized, integrate full-text-supported transferable lessons into existing topic references; keep abstract-only insights as reading candidates, not verified method rules. Skill updates and literature accumulation are reusable instructions, not model retraining.
 
 Process only papers released since the last successful run when prior-run state is available. Use official NBER sources and verify the paper number, title, authors, release date, abstract, and URL. State whether analysis relies only on metadata or an abstract rather than full text.
 
@@ -176,7 +194,7 @@ Continue the dialogue by default. Produce a synthetic deliverable only after an 
 - "写一个 RP / research proposal / research plan"
 - "把我们讨论的内容整理成计划"
 
-When explicitly requested, tailor the deliverable to the user's requested format. If no format is specified, include only the relevant subset of:
+When explicitly requested, tailor the deliverable to the user's requested format and latest scope. For a request to summarize possible contributions, write a focused note: candidate question → difference from closest work → economic knowledge gained → evidence needed and current limitation, followed by a brief priority judgment; do not expand it into a meeting record, design audit or execution checklist unless requested. A document request after a discussion-only exchange authorizes the document, not new empirical work; mark candidates as provisional. If no format is specified, include only the relevant subset of:
 
 1. provisional title and exact research question;
 2. economic stake, agents, and object;

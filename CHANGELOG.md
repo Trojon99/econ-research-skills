@@ -4,6 +4,12 @@ This repository is actively maintained. Significant changes to skill behavior, r
 
 The project uses a lightweight Semantic Versioning convention. During `0.x`, MINOR releases may include architectural or naming changes while the skill system is still stabilizing. Starting with `1.0.0`, standard SemVer compatibility rules apply.
 
+## [0.4.18] - 2026-12-09
+
+- Reconcile generic improvements accumulated in a deployed copy back into all seven core skills; project overlays, personal preferences, host and agent operations, and project results remain outside the public bundle.
+- New on-demand references: [policy-design workflows](causal-inference/references/policy-design-workflows.md), [descriptive follow-up requests](econ-descriptive-analysis/references/follow-up-requests.md), [survey-panel measurement](econ-descriptive-analysis/references/survey-panel-measurement.md), [survey timing and measurement](econ-project-workflow/references/survey-measurement.md), [empirical story development](econ-research-design/references/empirical-story-development.md) and [story pitch assembly](econ-research-design/references/story-pitch-assembly.md).
+- Extend existing references with event-study tail handling, changing DID groups, spell clocks and unknown-outcome bounds, Stata factor-variable and `areg` pitfalls, figure and HTML verification, public-microdata acquisition checks, manuscript review and handoff checks, seminar disambiguation, and equation-to-code solver audits. Upstream wording is retained; cited sources keep their stated reading scope, and some unverified documentation details are marked for verification.
+
 ## [0.4.17] - 2026-12-07
 
 - Revise defensive manuscript prose into supported claims while preserving uncertainty, identification limits and the distinction between proposed and tested mechanisms.

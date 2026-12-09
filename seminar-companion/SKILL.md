@@ -24,7 +24,7 @@ Act as a live academic seminar companion rather than a generic paper summarizer.
 
 When the user's first input is a paper title, search the web before analyzing the paper. Do not rely on model memory for the current version.
 
-Search the exact title first, then close title variants if needed. Use authors, seminar programs, abstracts, or citations to disambiguate papers with similar titles.
+Search the exact title first, then close title variants if needed. Use authors, seminar programs, abstracts, or citations to disambiguate papers with similar titles. If the user gives a speaker, institution, venue, or date, combine it with the title and open the host's individual event page before settling on the target; an identical title on another program does not identify the intended talk. Record the speaker separately from the verified author list. If the event page has only an abstract, follow any direct links and check author working-paper pages or a relevant repository before calling a public draft unlocated. Label programs, project descriptions, abstracts, slides, and manuscripts explicitly; use the best verified material without treating a related project or talk as the manuscript.
 
 Prefer primary or authoritative sources in roughly this order:
 
@@ -59,13 +59,13 @@ Give the canonical title of the newest verified working-paper version. Add autho
 In 1-3 sentences, state the paper's actual research question. Phrase it as the economic, behavioral, institutional, or policy relationship the authors want to learn about, not merely as a title paraphrase. Identify the key outcome, treatment/exposure, population, or mechanism when relevant.
 
 **Empirical Methodology:**  
-In 1-3 sentences, state the empirical design or estimation strategy and the source of identifying variation. Name the design when appropriate (for example DID/event study, IV, RDD, experiment, panel fixed effects, structural estimation), but do not stop at the method label: explain what variation compares whom, where, and when.
+In 1-3 sentences, state the empirical design or estimation strategy and the source of identifying variation. Name the design when appropriate (for example DID/event study, IV, RDD, experiment, panel fixed effects, structural estimation), but do not stop at the method label: explain what variation compares whom, where, and when. For a theory paper, retain the label but describe the economic mechanism, timing, and solution concept to the extent verified; do not fabricate an empirical design.
 
 **Data:**  
-In 1-3 sentences, identify the main dataset(s), unit of observation, sample/population, geography, and time period when verified and relevant. Prioritize information needed to understand what the evidence represents rather than listing every auxiliary data source.
+In 1-3 sentences, identify the main dataset(s), unit of observation, sample/population, geography, and time period when verified and relevant. Prioritize information needed to understand what the evidence represents rather than listing every auxiliary data source. For a theory paper, distinguish no empirical data used from no data described in the material available.
 
 **Main Evidence:**  
-In 2-4 sentences, state the main empirical evidence supporting the paper's central claim. Distinguish the evidence actually shown in the paper from the authors' interpretation. Include the sign/direction and economically meaningful magnitude when clearly verified, and mention the key mechanism or heterogeneity result only when it is central to the argument.
+In 2-4 sentences, state the main empirical evidence supporting the paper's central claim. Distinguish the evidence actually shown in the paper from the authors' interpretation. Include the sign/direction and economically meaningful magnitude when clearly verified, and mention the key mechanism or heterogeneity result only when it is central to the argument. For a theory paper, state the main theoretical result and the condition under which it holds, if verified. When working from an abstract, report what it claims without inferring unreported conditions, welfare criteria, or proofs.
 
 These five fields are mandatory even when some information is not yet verified. If a field cannot be established from the newest paper or reliable sources, write a short uncertainty statement rather than inventing details.
 
@@ -91,7 +91,7 @@ For a slide screenshot, figure, table, equation, or copied sentence:
 
 Prefer concise answers during the live talk. Expand only when the user asks for more detail or the issue is technically consequential.
 
-If the user asks “什么意思”, “这一步在干嘛”, or equivalent, answer the immediate conceptual question first. Do not bury the explanation under a full-paper recap.
+If the user asks “什么意思”, “这一步在干嘛”, or equivalent, answer the immediate conceptual question first. Do not bury the explanation under a full-paper recap or repeat the opening fields. For a question about the topic's contribution, lead with the economic puzzle and what the mechanism changes about our understanding of the market, not with whether the paper is theoretical or empirical or what kind of theorem it might prove. Label any teaching example or reconstruction as your own. For a question about which literature branch a paper belongs to, state broad field versus precise branch by the mechanism actually modeled; for a requested reading list, route to the literature map workflow in `econ-research-design`.
 
 ## 4. Method routing
 

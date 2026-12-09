@@ -44,6 +44,7 @@ If treatment timing is staggered, heterogeneous, reversible, or continuous, do n
 - Avoid smoothing lines by default. Smoothing can conceal policy discontinuities, seasonal breaks, or differential pre-trends.
 - Keep the outcome scale common across groups/panels that are being visually compared.
 - When support changes materially over time, report or retain period-specific observation/person counts.
+- For binary subgroup annotations, label the weighted outcome rate, the unweighted denominator with its unit, and distinct people with the rare outcome separately (see SKILL.md, “Health and subgroup descriptives”). Outline cells below the project's support threshold; retain their raw rates and unknown counts in the companion table. In the caption of a joint test, name the included categories and any excluded category rather than implying that the test covers all groups.
 
 ### Interpretation
 
@@ -69,6 +70,10 @@ Do not say that close-looking lines 'verify' or 'prove' parallel trends. Paralle
 - Add a horizontal zero line and a vertical treatment boundary. For discrete periods, placing the vertical line between the last untreated and first treated period is often clearer than placing it through a point.
 - Label endpoint bins explicitly, e.g. `<= -6` and `>= 6`, when distant periods are pooled. Do not draw a pooled endpoint as if it represented one exact event time.
 - Avoid connecting coefficients with a line when the line implies unsupported interpolation; connected points are acceptable when used only to emphasize the ordered event-time path.
+- When connecting point estimates, use straight segments only to emphasize the ordered path, not smoothing or fitted trends. Retain the complete event-time grid, leave nonestimable coefficients missing, and make lines break at actual gaps (in Stata, `cmissing(n)`); filtering missing rows out before plotting defeats this protection.
+- Show an explicitly identified single normalized reference period as a hollow zero point without a confidence interval, using a temporary plotting variable only. Preserve missing reference coefficients in the saved estimation ledger. Never turn other omitted/nonestimable coefficients into zero.
+- Give the estimate path visual priority: medium-weight line, small markers, lighter thin capped CIs, faint horizontal grid only, short axis title, compact substantive notes. Use consistent colors across related outcomes and a distinct color for transition periods, never colors based on significance.
+- Implementation references: Stata connected plots https://www.stata.com/manuals/g-2graphtwowayconnected.pdf ; missing-value line behavior https://www.stata.com/manuals/g-3connect_options.pdf ; coefplot baselevels and plot styles https://repec.sowi.unibe.ch/stata/coefplot/getting-started.html .
 - Keep pre- and post-treatment estimates visually distinguishable but do not use significance-driven colors.
 
 ### Pre-treatment diagnostics
@@ -76,11 +81,39 @@ Do not say that close-looking lines 'verify' or 'prove' parallel trends. Paralle
 Treat pre-event coefficients as placebo-style diagnostics, not direct proof of the identifying assumption.
 
 - Report a joint Wald test of the relevant pre-treatment coefficients when useful.
+- Match the question to its contrast. For pretrends, jointly test the nonreference leads in the exact plotted fit; a significant post coefficient is irrelevant to that test. For a claimed delayed divergence, test late minus early in the same fit: align a contrast vector `c` to the named coefficients (late +1, early −1), calculate `c′b` and `sqrt(c′Vc)` using the full clustered covariance, and report the interval. Different stars against a common reference do not establish a change between post periods. If the late bin pools several periods, even a significant contrast cannot date onset within that bin.
+- When asked which number is the main result, lead with the estimate targeting the paper's stated question. If that question concerns the full pre/post change, report the full-window DID and the raw group changes that explain its sign. Give the event-study endpoint separately with its own reference and covered dates; revising the figure does not redefine the headline estimand.
 - Do not interpret `p > 0.05` as evidence that parallel trends holds. Conventional pre-trend tests can have low power.
 - Do not decide whether to report the main estimate only after seeing whether a pre-trend test 'passes'; conditioning on a pretest can distort estimation and inference.
 - Look at economically meaningful magnitudes and trends, not only statistical significance.
 - When the identifying assumption is central and the data are informative enough, supplement the graph with sensitivity analysis allowing bounded violations of parallel trends, such as Rambachan-Roth / HonestDiD.
 - Economic/institutional arguments for the comparison group remain necessary even when the pre-period looks flat.
+
+## Historical wave-aligned descriptive placebos
+
+- Match the event boundary and fixed-group anchor by the full rotation × wave × within-wave reference-month map, not nominal wave alone. Match elapsed panel time and calendar season as separate design choices; report truncated post-cohort support and its seasonal mix.
+- Reconstruct both the original figures and historical ones with the same code, checking the former point by point. If the original figures use different event pools, do not unify them to make the new plots look more comparable. Keep outcome unknown distinct from known return at an unknown time; flag how many cohort follow-ups overlap survey subsampling even when all rotations technically remain in scope.
+
+## Forward-looking outcomes and pre-policy exit cohorts
+
+1. Map both clocks before estimating: the cohort's index/exit date relative to policy, and the full calendar span needed to determine its future outcome. A pre-policy exit can have a post-policy outcome window; an exit-relative recovery curve is not a policy pretrend diagnostic.
+2. Preserve the main sample and timing convention in the full event-study plot. Mark potentially crossing outcome windows and save their event-level shares by bin. Do not call a mixed bin wholly untreated or silently delete its observations.
+3. Add a separately named diagnostic requiring each pre-policy event's entire required outcome window to end before implementation; preserve all post-event keys and weights. Include any extra months needed to establish sustained outcomes. Rebase this diagnostic to its own supported pre-period rather than using a potentially exposed near-policy reference.
+4. Determine bins from group-specific support before inspecting new coefficients. Record the rule and retain thin endpoints with warnings or documented non-estimation; never choose bin width to flatten the pre-period. Save known-outcome counts, persons, unknown shares and weights alongside the graph.
+5. Report the rank, degrees of freedom and p-value of each pre-period joint test, together with meaningful coefficient intervals. If only two clean pre-cohorts remain, describe it as one imprecise contrast, not a rich pretrend test. Before-implementation does not automatically mean before announcement, before interview or predetermined group measurement.
+
+## Display trimming, sample truncation and endpoint pooling
+
+Use this recipe when a user requests alternative tail handling. These are distinct sensitivity operations, not winsorization; implementation must be verified in the current project before claiming results.
+
+1. Read the original estimation code, saved coefficients/full covariance, sample keys, reference period and bin definitions. Preserve the original figure and record that variants were requested after inspecting it when applicable.
+2. **Display-only:** filter the plotting copy, not the estimation data. Preserve the fitted coefficients, SEs, joint tests and full-sample N exactly. Note which estimated periods are not displayed, and retain the complete original figure for reference.
+3. **Sample truncation:** drop only the specified index-date cohorts and refit the original specification. Keep the full outcome-follow-up horizon for every retained event; truncating the plotted policy axis must not censor their outcomes. Verify all pre-event keys and retained weights, report removed events/persons, and recompute full covariance and pretrend tests.
+4. **Endpoint pooling:** retain the original observations and weights, recode the specified tail periods into one endpoint bin and refit. Do not average old coefficients or CI endpoints. Label the pooled interval with its actual coverage, not a single exact month. A pooled interaction imposes a common contrast over that interval and changes the target; a tighter interval is not automatically improved estimation of the old single-period effect.
+5. Keep controls, reference period and inference fixed unless a necessary change is explicitly documented. Unchanged pre observations do not guarantee unchanged pre coefficients: altered post observations or restrictions can change jointly estimated nuisance slopes and covariance.
+6. Deliver separately labeled figures and one compact comparison of N/persons, post contrasts with CI, pre-joint tests and the operation applied. Validate display-only invariance, truncated-sample membership and pooled-sample identity. Preserve normalization zeros only in plotting copies and do not connect across true missing periods.
+7. Do not pick the preferred version by the largest pretrend p-value or most post stars. Explain whether the change improves readability, targets a shorter observation population, or answers a pooled-duration question; retain all requested alternatives in the ledger.
+8. Additional tail-window checks: freeze the requested variants before fitting them and disclose any choice made after inspecting the original figure; do not count repeated displays as new tests; for endpoint pooling, label each outcome's actual supported endpoint and check residual interaction variation after calendar fixed effects; bind visual approval to image hashes so a later rerender invalidates it, and keep full-covariance, Student-t/CI/F and sample-key checks separate from visual review.
 
 ## Common-date DID versus staggered adoption
 

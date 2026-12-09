@@ -12,6 +12,8 @@
 
 来源：1950、[1945](https://www.lianxh.cn/details/1945.html)、[1946](https://www.lianxh.cn/details/1946.html)；[PPI原稿](https://arxiv.org/pdf/2301.09633) §§1.1–1.3/4.2，基准iid/独立预测与covariate-shift限制。非代表标签到目标总体的运输须另论证。
 
+构造挑战集时，可从同一份去标识记录出发，只改变一项可能误导分类器的特征（例如在否定句中保留政策关键词）。先按标注规则写明预期标签该不该变，再由独立标注者检查修改后的表述是否自然、是否意外改变了其他含义。分开报告原文错判、改写后错判和有害翻转；模型两次都答错也可能从不翻转。不要把刻意制造的困难或合成记录算入总体误差率。此处是对[受控注入构造法](https://github.com/HKUSTDial/Supervisor-Skills/blob/364d96236dab51eacbeb45bcfb56ebd7e3938d5c/skills/benchmark-paper-template/references/construction-pipeline.md)的测量诊断改写，不是验证数据或下游识别依据。
+
 ## 3. PPI/RePPI修正目标score，不重新定义真值
 预测Y回归通常是另一个projection；均值rectifier不直接等于任意回归修正。一般目标按estimating equation校正。[ppi_py官方API](https://ppi-py.readthedocs.io/en/latest/ppi.html)的OLS接口用于两侧X可观察、人工Y与预测Y成对，含w参数不等于任意调查设计已认证，生成X/D的误差不能交该outcome接口自动解决。
 

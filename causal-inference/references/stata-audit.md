@@ -127,6 +127,8 @@ Flag these when present:
 - selecting bandwidths/specifications by statistical significance;
 - reporting only preferred horizons after looking at all event-time coefficients;
 - interpreting an omitted base coefficient as estimated zero rather than a normalization;
+- writing an event study as `ib#.period#c.g` when `g` is time-invariant and absorbed by unit FE: with no `c.g` main effect Stata keeps every level and then silently drops another one for collinearity, so the reported reference period is not the intended one. Generate explicit `g×1(period==k)` dummies omitting the reference, and check the log for `omitted` before reading coefficients;
+- independently re-computing `areg ..., absorb(id) vce(cluster id)` standard errors with K = slope + other dummies + constant only: areg's small-sample factor (N−1)/(N−K) also counts the absorbed FE levels (number of ids − 1), so leaving them out gives a constant SE ratio (≈√((N−K)/(N−K−G+1))) rather than a real discrepancy;
 - using `preserve`/`restore`, merges, duplicates, or collapse operations that silently change the estimation sample.
 
 ## How to report a code audit

@@ -33,6 +33,10 @@ Avoid:
 - long lists of papers without synthesis;
 - vague references such as "this result" when several results precede it.
 
+### When the author asks for their own voice
+
+A published benchmark can model a section’s job without establishing the author’s personal habits. Compare like sections of distinct documents, not two versions of one paper. Ask which passages the author wrote; exclude others’ or AI-drafted passages and give uncertain attribution less weight. For a proposed recurring habit, locate it in at least two eligible samples; label a one-paper observation as such. Absence of a word is not a ban. Try the proposed rule on a different paragraph, hold the facts and audience fixed, and let the author keep, narrow or reject it. Do not turn a content correction into a style rule. [voice-builder](https://github.com/claesbackman/AI-research-feedback/blob/a64e0db1b794375299b4c38874c1c9f6369a48d7/Skills/voice-builder/SKILL.md)
+
 ## Reduced-form empirical papers
 
 Use this default sequence:
@@ -136,6 +140,8 @@ A strong introduction often performs these functions:
 7. Give a short roadmap when useful.
 
 The order may vary. Preserve the paper's logic rather than forcing a fixed paragraph count.
+
+For an introduction audit, try removing the policy or place name: what economic question remains? Then write the claim a reader outside the field could repeat from the introduction alone, and identify what each successive results section adds to that claim. A genuinely setting-specific fact is a legitimate contribution. If portability requires an untested mechanism, describe the setting and fact accurately rather than writing a more general story. [review-paper](https://github.com/claesbackman/AI-research-feedback/blob/a64e0db1b794375299b4c38874c1c9f6369a48d7/Skills/review-paper/SKILL.md)
 
 ## Literature reviews
 

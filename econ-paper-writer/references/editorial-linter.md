@@ -68,6 +68,10 @@ Check whether the introduction performs the following functions without forcing 
 - preserve the hierarchy between the main contribution and strategically important secondary contributions;
 - use a roadmap only when it tells the reader something paper-specific about the argument.
 
+If an introduction uses a case to explain why a measure matters, carry that same case through the competing definitions. For example, if supplied records show a worker moving between employers without a gap, show how an employer-exit measure and an employment-interruption measure classify that same spell. Changing cases between definitions hides whether the rule or the underlying history produced the difference. The case illustrates the distinction; the table, not the case, must establish how often it matters. Do not invent a record or require a running example. Adapted from [running example design, §§3–4](https://github.com/HKUSTDial/Supervisor-Skills/blob/364d96236dab51eacbeb45bcfb56ebd7e3938d5c/skills/intro-drafter/references/running-example.md).
+
+For a methods or measurement contribution, trace the argument backwards as well as forwards. Pick a claimed advance, locate the exhibit or proposition that supports it, and identify which stated obstacle it overcomes. Then pick a prominent design step and ask which claim would have to change if that step were removed. If none, it may be necessary implementation detail, not a contribution. Several steps can jointly support one claim; do not invent a separate novelty claim for each. Adapted from the [technical-paper consistency checks](https://github.com/HKUSTDial/Supervisor-Skills/blob/364d96236dab51eacbeb45bcfb56ebd7e3938d5c/skills/tech-paper-template/SKILL.md#step-3-run-four-self-consistency-checks).
+
 Do not force every introduction to begin with the same template. A fact, puzzle, institution, or sharply stated question can all work if they expose the paper's economic object quickly.
 
 ## 6. Audit empirical prose
@@ -133,7 +137,7 @@ After a substantial rewrite, ask:
 - Did the revision accidentally strengthen a descriptive statement into a causal one or turn a model implication into an empirical fact?
 - Read newly specific wording backwards: where does the source say who chose, who was required to act, or which diagnostic was run? Changing voluntary participation to compulsory assignment changes the comparison, even if the outcome and citation are unchanged. Restore the supported description rather than supplying a plausible design.
 - Are the comparison group, unit, sample, time period, and terminology still consistent?
-- Are citations, equations, labels, and LaTeX commands intact?
+- Are citations, equations, labels, and LaTeX commands intact? When a citation is disputed, separate an unavailable library or failed lookup from a successful search that found no match in the authorized materials. Neither proves the paper does not exist. If the record resolves, return to the sentence: a correct key and year do not verify the attributed result. Narrow the attribution to the passage actually available or flag the missing source to the author; do not silently delete or substitute a paper on a retrieval error. See [citation verification, §§4–6](https://github.com/HKUSTDial/Supervisor-Skills/blob/364d96236dab51eacbeb45bcfb56ebd7e3938d5c/skills/paper-writer/references/verification-ladder.md).
 
 If an important answer changed unintentionally, revise again before delivery.
 
