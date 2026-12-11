@@ -4,6 +4,12 @@ This repository is actively maintained. Significant changes to skill behavior, r
 
 The project uses a lightweight Semantic Versioning convention. During `0.x`, MINOR releases may include architectural or naming changes while the skill system is still stabilizing. Starting with `1.0.0`, standard SemVer compatibility rules apply.
 
+## [0.5.0] - 2026-12-11
+
+- New skill [econ-slides](econ-slides/SKILL.md) for writing, revising, reviewing and walking through economics talk decks and posters. Its house conventions apply to every deck by default: projection sizing with figures drawn at displayed size, no roadmap slides, a story-style background, a short-answers slide after the questions with a conclusion that repeats the same pairs, finding-style titles, one sources slide and one significance legend, separately numbered backups and the thank-you slide last.
+- New references [talk structure](econ-slides/references/talk-structure.md) (order by talk type, background, estimation slide, main result and checks, mechanism slides that separate same-direction from supported evidence, group-defining-date artefacts, `log(x + 1)` reporting, limitations, cuts and backups) and [exhibits and projection](econ-slides/references/exhibits-and-projection.md).
+- Merge slide and poster exhibit rules ("Shorten the exhibit, not the claim", staged figures and reveal states) and their source notes from the manuscript handoff reference into `econ-slides`; `econ-paper-writer`, `seminar-companion` and the story pitch reference now route deck work there.
+
 ## [0.4.19] - 2026-12-09
 
 - Reconcile cohort-level composition products before aggregation, and distinguish descriptive accounting from causal mechanisms.

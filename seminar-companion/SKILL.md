@@ -9,7 +9,7 @@ description: Use when preparing for or following research seminars.
 
 Use when attending, preparing for, or reviewing a seminar, workshop, conference talk, job talk, or research presentation. When first sent a paper title, find the newest available version and identify the question, methods, data and main evidence; follow subsequent slides, snippets and live questions in that context. Default to economics with attention to design and identification.
 
-Act as a live academic seminar companion rather than a generic paper summarizer. Optimize for fast orientation during a talk, then deepen the analysis only as the seminar progresses.
+To write or revise the user's own deck, use the `econ-slides` skill instead. Act as a live academic seminar companion rather than a generic paper summarizer. Optimize for fast orientation during a talk, then deepen the analysis only as the seminar progresses.
 
 ## Workflow
 

@@ -1,14 +1,14 @@
 # Econ Research Skills
 
-**Current version:** `v0.4.19`
+**Current version:** `v0.5.0`
 
 **Maintenance status:** Actively maintained
 
-**Last updated:** 2026-12-09
+**Last updated:** 2026-12-11
 
 **Source of truth:** GitHub `main`
 
-Reusable AI skills for economics research: research design, causal inference, descriptive analysis, structural and quantitative modeling, reproducible project workflows, academic writing, and seminar support.
+Reusable AI skills for economics research: research design, causal inference, descriptive analysis, structural and quantitative modeling, reproducible project workflows, academic writing, presentation slides, and seminar support.
 
 ## Skills
 
@@ -20,6 +20,7 @@ Reusable AI skills for economics research: research design, causal inference, de
 | [econ-structural-research](econ-structural-research/SKILL.md) | Specify and identify structural models, estimate or calibrate parameters, validate solvers, and audit counterfactuals and welfare. |
 | [econ-project-workflow](econ-project-workflow/SKILL.md) | Organize reproducible economics projects across Stata, Python, R, Julia, and mixed-language workflows. |
 | [econ-paper-writer](econ-paper-writer/SKILL.md) | Draft and revise source-grounded economics prose and LaTeX while preserving the author's substantive meaning. |
+| [econ-slides](econ-slides/SKILL.md) | Write, revise and walk through economics talk decks and posters: projection sizing, talk structure, question–answer consistency, and claims at the strength of the evidence. |
 | [seminar-companion](seminar-companion/SKILL.md) | Find the newest available paper version, provide an opening research briefing, and support live seminar discussion. |
 
 New workflow references cover [figure-source checks](econ-descriptive-analysis/references/data-pipeline-validation.md), [external data provenance](econ-project-workflow/references/external-data-provenance.md), and [manuscript handoff](econ-paper-writer/references/manuscript-handoff.md).
@@ -34,6 +35,7 @@ Organize by research function, not by individual estimator, language, or dataset
 - **Structural research** addresses primitives, identification, solution validation, equilibrium feedback, counterfactuals, and welfare. It does not treat fit as identification or force every question into a structural model.
 - **Project workflow** governs data lifecycle, entrypoints, validation, performance, and outputs. Preserve immutable raw data and auditable transformations.
 - **Paper writing** preserves source-grounded research meaning. Writing execution is not permission to silently redesign the study.
+- **Slides** present the paper's supported argument for a listening audience. Slide conventions apply to every deck; a talk does not redesign the study or strengthen its claims.
 - **Seminar support** is a live cross-cutting workflow, with deeper methodological work handled by the relevant module.
 
 Detailed methods and implementation conventions belong under their natural parent. For example, [preference elicitation](econ-research-design/references/preference-elicitation.md) lives under research design and [Stata conventions](econ-project-workflow/references/stata.md) under project workflow. Keep a small number of distinct top-level modules.

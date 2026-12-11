@@ -1,0 +1,12 @@
+interface:
+  display_name: "Econ Slides"
+  short_description: "Write, revise and walk through economics talk decks and posters."
+  default_prompt: Use $econ-slides to build a 20-minute Beamer deck from my paper and
+    results.
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

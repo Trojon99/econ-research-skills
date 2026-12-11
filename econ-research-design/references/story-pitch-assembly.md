@@ -1,6 +1,6 @@
 # Assembling a Presentable Research Story
 
-Use when the user wants a complete story to present (to an advisor, coauthors, or a group meeting), not a paper. Every number must come from a verified module output and carry its source tag. Do not run new estimates inside the document step.
+Use when the user wants a complete story to present (to an advisor, coauthors, or a group meeting), not a paper. For the slide deck itself, use the `econ-slides` skill. Every number must come from a verified module output and carry its source tag. Do not run new estimates inside the document step.
 
 ## Order of work
 
