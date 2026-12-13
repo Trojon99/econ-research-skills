@@ -62,3 +62,11 @@ Before publication:
 4. Run repository validation, unit tests, `git diff --check`, and a privacy/secret scan of additions. Inspect the complete staged diff and stage exact paths. Update version, README, and changelog consistently; non-breaking reference refinements normally use PATCH. Packaging tests do not validate economic claims.
 5. Commit and push normally only after every gate passes. Stop on failed checks, permission errors, concurrent remote changes requiring review, or conflicts; preserve the proposed update and report the blocker.
 6. Read the exact remote commit and changed files back. Record the commit URL, file hashes, checks, and intentionally retained local preferences or overlays. Publishing instructions is not model training.
+
+## Keep the library useful as it grows
+
+Start each edit with an existing decision, not a new document. Follow [the decision and boundary check](econ-project-workflow/references/knowledge-distillation.md). If the same advice already applies, retain support privately and skip the public edit. If the new material changes the answer, place the narrowed rule next to the decision, replace contradicted wording and check neighboring skills. Separate the conceptual owner from implementations and examples. Do not add a top-level router or a file per source.
+
+A structural edit has extra acceptance criteria: preserve existing paths or explicit forwarding, all sources and meaningful caveats, and every local-only addition. Verify each reference is reachable from its own entry by a task-specific route. Check inline links **and** code-form paths, current examples and duplicated instructions. Compare the original and revised entry plus the references actually needed for a common task, not just total file counts. An overlong entry or a catch-all reference triggers review rather than automatic truncation.
+
+Before a consequential change, select a [paired reasoning check](evaluations/README.md) or add a new pair with a plausible exception. Keep actual answer evidence and test limitations outside the repository. Never treat packaging or an unrun example as a behavioral result. Keep large migrations out of routine patch publication.

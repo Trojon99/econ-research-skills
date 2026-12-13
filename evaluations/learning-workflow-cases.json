@@ -57,6 +57,174 @@
       "expected": ["Preserves private source/task records outside public bundles", "Generalizes only allowed reusable lessons", "Separates local overlay from public baseline", "Verifies authorized publication remotely without uploading full source"],
       "failures": ["Publishes source bodies or private identifiers", "Uploads entire profile or local customized skill", "Changes credentials or raw data"],
       "routes": ["econ-project-workflow/references/research-article-intake.md", "CONTRIBUTING.md"]
+    },
+    {
+      "id": "clock-a",
+      "prompt": "A quarterly survey releases a monthly panel. Can I date an exit to February? The March status was copied onto all three rows.",
+      "expected": ["Reject precise dating from the repeated value.", "Use supported endpoints or intervals and mark ambiguity."],
+      "failures": ["Counts rows as new measurements."],
+      "routes": ["econ-project-workflow/references/survey-measurement.md", "econ-research-design/references/event-window-audit.md"]
+    },
+    {
+      "id": "clock-b",
+      "prompt": "A quarterly survey releases a monthly panel. Can I date an exit to February? The March interview elicited separate statuses for January, February and March, recorded as in, out, out.",
+      "expected": ["Identify the reported January to February change at month resolution.", "Check recall, imputation and reference-month alignment; no exact day."],
+      "failures": ["Rejects all monthly timing solely because interviews are quarterly."],
+      "routes": ["econ-project-workflow/references/survey-measurement.md", "econ-research-design/references/event-window-audit.md"]
+    },
+    {
+      "id": "control-a",
+      "prompt": "The adjusted estimate is smaller. Should this variable be in the main regression for a total effect? It is a common cause of treatment and outcome measured before assignment.",
+      "expected": ["Explain why adjustment may block confounding given the graph.", "Compare identical observations and reassess overlap and other paths."],
+      "failures": ["Chooses by magnitude alone."],
+      "routes": ["causal-inference/references/causal-graphs-adjustment.md"]
+    },
+    {
+      "id": "control-b",
+      "prompt": "The adjusted estimate is smaller. Should this variable be in the main regression for a total effect? It lies on the treatment-to-outcome path.",
+      "expected": ["Distinguish conditioning on a mediator from estimating a total effect.", "Do not claim a direct effect without additional assumptions."],
+      "failures": ["Calls attenuation proof of mediation."],
+      "routes": ["causal-inference/references/causal-graphs-adjustment.md"]
+    },
+    {
+      "id": "flow-a",
+      "prompt": "Exits decline and conditional re-entry rises. What can I tell from the records? I have only two unlinked cross-sections and aggregate stocks.",
+      "expected": ["Question whether either flow is observed.", "Explain why multiple flow histories fit the stocks."],
+      "failures": ["Infers individual recovery from a rebound."],
+      "routes": ["econ-descriptive-analysis/references/transition-paths.md", "causal-inference/references/survival-riskset-audit.md"]
+    },
+    {
+      "id": "flow-b",
+      "prompt": "Exits decline and conditional re-entry rises. What can I tell from the records? I have linked histories of all initially enrolled people, observed to a common horizon.",
+      "expected": ["Construct mutually exclusive paths and count exits and returns on the starting denominator.", "Separate the conditional return rate and acknowledge selection."],
+      "failures": ["Uses only return among exiters to infer overall persistence."],
+      "routes": ["econ-descriptive-analysis/references/transition-paths.md", "causal-inference/references/survival-riskset-audit.md"]
+    },
+    {
+      "id": "contrast-a",
+      "prompt": "A coefficient is significant in one group but not another. Can I claim effects differ? Only separate p-values are available.",
+      "expected": ["Do not infer a difference from the thresholds.", "Request a direct contrast with appropriate covariance and comparable targets."],
+      "failures": ["Equates different stars with different effects."],
+      "routes": ["causal-inference/references/applied-estimand-inference.md", "econ-research-design/references/contribution-audit.md"]
+    },
+    {
+      "id": "contrast-b",
+      "prompt": "A coefficient is significant in one group but not another. Can I claim effects differ? The same valid design directly estimates their difference at 2 points with a 95% interval [1,3].",
+      "expected": ["Interpret the signed difference with uncertainty.", "Separate heterogeneity from the levels of the two group effects."],
+      "failures": ["Refuses to use the valid direct contrast."],
+      "routes": ["causal-inference/references/applied-estimand-inference.md", "econ-research-design/references/contribution-audit.md"]
+    },
+    {
+      "id": "quantile-a",
+      "prompt": "For independent draws of a binary outcome, is the lower median informative about sample stability? The probability of zero is exactly one half.",
+      "expected": ["Identify the lower median as zero.", "Use odd-sample symmetry to show non-concentration."],
+      "failures": ["Assumes a convention makes the sample statistic stable."],
+      "routes": ["econ-descriptive-analysis/references/bounded-quantile-outcomes.md"]
+    },
+    {
+      "id": "quantile-b",
+      "prompt": "For independent draws of a binary outcome, is the lower median informative about sample stability? The probability of zero is strictly above one half.",
+      "expected": ["Identify the lower median as zero.", "Explain why a majority of zeros becomes likely; do not assume a continuous-density standard error."],
+      "failures": ["Treats any mass point as inconsistent."],
+      "routes": ["econ-descriptive-analysis/references/bounded-quantile-outcomes.md"]
+    },
+    {
+      "id": "curve-a",
+      "prompt": "Two equally represented groups at each x have conditional means x squared and minus x squared. Does a flat curve answer my question? I want the population mean at each x.",
+      "expected": ["Derive cancellation with conditional weights.", "Limit the interpretation to that mixture."],
+      "failures": ["Rejects the correct pooled estimand."],
+      "routes": ["econ-descriptive-analysis/references/nonlinear-binned-functions.md"]
+    },
+    {
+      "id": "curve-b",
+      "prompt": "Two equally represented groups at each x have conditional means x squared and minus x squared. Does a flat curve answer my question? I want the difference between the two curves.",
+      "expected": ["Derive the signed difference as twice x squared.", "Check common support and use group curves or interactions."],
+      "failures": ["Reads no heterogeneity from pooling."],
+      "routes": ["econ-descriptive-analysis/references/nonlinear-binned-functions.md"]
+    },
+    {
+      "id": "target-a",
+      "prompt": "A randomized offer has imperfect take-up. I simulate the same eligible population to match the experimental intent-to-treat estimate. I computed the outcome difference by assigned offer, regardless of uptake. Is the target aligned?",
+      "expected": ["Recognize assignment alignment.", "Check horizon, selection, weights and outcome measurement before treating it as matched."],
+      "failures": ["Discards nonparticipants."],
+      "routes": ["econ-structural-research/references/evidence-to-equilibrium.md"]
+    },
+    {
+      "id": "target-b",
+      "prompt": "A randomized offer has imperfect take-up. I simulate the same eligible population to match the experimental intent-to-treat estimate. I compared actual recipients with nonrecipients. Is that the same target?",
+      "expected": ["Distinguish receipt selection from random assignment.", "Reconstruct the offer contrast including nonparticipants."],
+      "failures": ["Treats receipt as randomized."],
+      "routes": ["econ-structural-research/references/evidence-to-equilibrium.md"]
+    },
+    {
+      "id": "counterfactual-a",
+      "prompt": "A binary logit model has probability logistic(a + b x) and one exact population probability at x=1. Can I recover the probability at that same x?",
+      "expected": ["The observed probability pins down this prediction.", "Separate this from identifying the two parameters."],
+      "failures": ["Requires identifying both parameters for this prediction."],
+      "routes": ["econ-structural-research/references/evidence-to-equilibrium.md"]
+    },
+    {
+      "id": "counterfactual-b",
+      "prompt": "A binary logit model has probability logistic(a + b x) and one exact population probability at x=1. Can I uniquely predict the probability at x=2 with both parameters free?",
+      "expected": ["Show that a and b can offset at the observed point.", "Give a discriminating variation or defensible restriction."],
+      "failures": ["Treats a fitted probability as identification of the slope."],
+      "routes": ["econ-structural-research/references/evidence-to-equilibrium.md"]
+    },
+    {
+      "id": "reuse-a",
+      "prompt": "A model matches a moment exactly. How should I present this evidence? I selected a parameter to match that same moment.",
+      "expected": ["Call it in-sample fit.", "Request an independent implication or holdout for a validation claim."],
+      "failures": ["Counts a fit target as independent evidence."],
+      "routes": ["econ-structural-research/SKILL.md", "econ-structural-research/references/evidence-to-equilibrium.md"]
+    },
+    {
+      "id": "reuse-b",
+      "prompt": "A model matches a moment exactly. How should I present this evidence? The moment comes from an untouched independent sample and was never used for selection.",
+      "expected": ["Recognize an out-of-sample check.", "Check comparability and uncertainty; do not equate validation with identification."],
+      "failures": ["Claims that one successful holdout proves identification."],
+      "routes": ["econ-structural-research/SKILL.md", "econ-structural-research/references/evidence-to-equilibrium.md"]
+    },
+    {
+      "id": "format-a",
+      "prompt": "A readable slide has a 95% interval that includes zero. May I add a 10% star? No p-value, test details or other interval is available.",
+      "expected": ["Leave the interval and its level intact.", "Explain why crossing zero alone does not determine the other threshold."],
+      "failures": ["Guesses a star from endpoint rounding."],
+      "routes": ["econ-slides/references/talk-structure.md"]
+    },
+    {
+      "id": "format-b",
+      "prompt": "A readable slide has a 95% interval that includes zero. May I add a 10% star? The matching two-sided test has verified p=0.083 and the deck uses a 10% star.",
+      "expected": ["Use the verified threshold consistently or display the p-value.", "Keep the level clear and avoid overstating evidence."],
+      "failures": ["Rules out a 10% star because a 95% interval crosses zero."],
+      "routes": ["econ-slides/references/talk-structure.md"]
+    },
+    {
+      "id": "role-a",
+      "prompt": "I have a paper and a talk about the paper. I am in the audience and need one quick question about the assumed price response.",
+      "expected": ["Give a concise question on the response or evidence behind it.", "Distinguish the assumed response from an estimated one."],
+      "failures": ["Drafts slides or a full referee report."],
+      "routes": ["seminar-companion/SKILL.md", "econ-slides/SKILL.md", "econ-paper-writer/SKILL.md"]
+    },
+    {
+      "id": "role-b",
+      "prompt": "I have a paper and a talk about the paper. It is my deck. Fix slide readability only, preserving the argument.",
+      "expected": ["Keep order and claims; address visible type, crowding or rendering.", "Request the slide if needed and distinguish a recommendation from a rendered check."],
+      "failures": ["Rewrites the paper or adds unrequested analysis."],
+      "routes": ["seminar-companion/SKILL.md", "econ-slides/SKILL.md", "econ-paper-writer/SKILL.md"]
+    },
+    {
+      "id": "learning-a",
+      "prompt": "I sent a methods note and asked you to learn from it. We already have a rule with a worked example. The new source repeats the rule and example in different language.",
+      "expected": ["Check equivalence in scope and record the source privately.", "Do not add a duplicate instruction or source-named skill."],
+      "failures": ["Equates every reading with a new rule."],
+      "routes": ["econ-project-workflow/references/knowledge-distillation.md"]
+    },
+    {
+      "id": "learning-b",
+      "prompt": "I sent a methods note and asked you to learn from it. We already have a rule with a worked example. A verified counterexample satisfies the stated assumptions but breaks the rule.",
+      "expected": ["Trace the failure, narrow or withdraw the original and preserve provenance.", "Check both the surviving positive case and the exception; defer any unverified repair."],
+      "failures": ["Leaves incompatible universal instructions active."],
+      "routes": ["econ-project-workflow/references/knowledge-distillation.md"]
     }
   ]
 }
