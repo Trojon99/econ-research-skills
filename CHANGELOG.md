@@ -4,6 +4,12 @@ This repository is actively maintained. Significant changes to skill behavior, r
 
 The project uses a lightweight Semantic Versioning convention. During `0.x`, MINOR releases may include architectural or naming changes while the skill system is still stabilizing. Starting with `1.0.0`, standard SemVer compatibility rules apply.
 
+## [0.6.1] - 2026-12-14
+
+- Separate confirmed events from known event dates, check person-time denominators and bound adjusted contrasts using outcome weights.
+- Check the reference behind each event-study point and the contribution of imputed outcomes to group differences.
+- Distinguish transport of an additive effect from transport of outcome levels, and a failed proof step from a counterexample.
+
 ## [0.6.0] - 2026-12-13
 
 - Keep eight stable entrypoints. Move detailed review, production and application instructions into task-specific references. Separate design choices from implementation, observable consequences and identification.

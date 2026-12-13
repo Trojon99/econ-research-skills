@@ -1,10 +1,10 @@
 # Econ Research Skills
 
-**Current version:** `v0.6.0`
+**Current version:** `v0.6.1`
 
 **Maintenance status:** Actively maintained
 
-**Last updated:** 2026-12-13
+**Last updated:** 2026-12-14
 
 **Source of truth:** GitHub `main`
 
@@ -15,7 +15,7 @@ Reusable AI skills for economics research: research design, causal inference, de
 | Skill | Purpose |
 | --- | --- |
 | [econ-research-design](econ-research-design/SKILL.md) | Develop and stress-test research questions, literature positioning, evidence strategies, contributions, and preference-elicitation designs. |
-| [causal-inference](causal-inference/SKILL.md) | Design and audit causal identification, estimands, inference, and implementation choices. |
+| [causal-inference](causal-inference/SKILL.md) | Design and audit causal identification, estimands, transport across populations, inference, and implementation choices. |
 | [econ-descriptive-analysis](econ-descriptive-analysis/SKILL.md) | Produce graph-first descriptive analysis, subgroup rate decompositions, sample diagnostics, and relative-time parallel-trends figures. |
 | [econ-structural-research](econ-structural-research/SKILL.md) | Specify and identify structural models, estimate or calibrate parameters, validate solvers, and audit counterfactuals and welfare. |
 | [econ-project-workflow](econ-project-workflow/SKILL.md) | Organize reproducible economics projects across Stata, Python, R, Julia, and mixed-language workflows. |
