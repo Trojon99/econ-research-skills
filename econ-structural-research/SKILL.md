@@ -25,19 +25,7 @@ Use the user's current materials and project instructions first. Read relevant f
 
 Tool names here refer to Hermes capabilities. On another assistant platform, use its equivalent permitted file-reading, source-retrieval, and code-execution tools; do not invent unavailable tool APIs.
 
-## Paper-based learning
-
-Use this skill also when the user studies a paper to learn structural or macroeconomic modeling. Follow this sequence before treating the project as an estimation or replication assignment:
-
-1. Read the project's purpose note, paper materials, and latest preparation records. If asked to understand an existing project, consult earlier project notes or discussion records when available; folder contents reveal implementation state, not necessarily the user's learning objective. Separate user-confirmed goals from your interpretation.
-2. Establish whether the deliverable is learning, replication, or original research. For learning projects, keep understanding primary and use replication as a teaching tool; do not silently turn the project into infrastructure work or a new-paper extension.
-3. Anchor each lesson in a concrete paper question, equation, figure, or code block. Explain the economic intuition first, then notation and assumptions, then the data or computational implementation. Do not assume prior mastery of dynamic programming or structural estimation.
-4. Add prerequisites as needed: intertemporal consumption and saving, uncertainty and insurance, dynamic programming, lifecycle decisions, labor and human capital, then identification and counterfactuals. For a lifecycle paper used to enter macroeconomics, explain the connection to quantitative macro without equating a household partial-equilibrium model with a full macro model or requiring DSGE training before starting.
-5. Build a simplified model one mechanism at a time when computation is requested. Label teaching assumptions and synthetic exercises explicitly; do not present their outputs as paper estimates. Map the simplified objects back to the paper before adding complexity.
-6. Check progress through explanation and prediction: can the user explain why a modeling choice is needed, what evidence constrains it, and what changing an assumption should do? Keep reading comprehension, code execution, numerical verification, and independent modeling ability distinct; a successful run alone does not establish understanding.
-7. Continue accessible theory and paper interpretation while data or compiler preparation is blocked. Report those blockers for the replication track without making full replication a prerequisite for learning.
-
-Preserve the user's choice of pace and eventual research direction. Offer the next manageable lesson rather than repeatedly producing a full syllabus when the user is only confirming the project's purpose.
+When using an empirical estimate as a target, first reproduce its risk set and contrast on simulated observations. Read [evidence to equilibrium](references/evidence-to-equilibrium.md) for the target, an observational-equivalence check, dynamics and policy closure.
 
 ## Procedure
 
@@ -85,10 +73,6 @@ Specify whose welfare, the metric, discounting, baseline, aggregation and distri
 
 Keep conversational design advice proportional to the current question. Do not produce a full proposal or select a narrative on the user's behalf unless requested. For requested computation, deliver exercised code and actual outputs, with convergence, residuals, fit versus validation, uncertainty, and run provenance. Clearly state any blocked or incomplete acceptance criterion and the cheapest informative repair.
 
-## Optional frontier reference
-
-Load `references/nber-frontier.md` when approximate latent-variable estimation or capacity-policy counterfactuals are relevant. These full-text-grounded working-paper lessons are provisional and do not replace the workflow or local project overlays.
-
 ## Pitfalls
 
 - Complexity does not fix absent identifying variation or poorly measured objects.
@@ -102,18 +86,15 @@ Load `references/nber-frontier.md` when approximate latent-variable estimation o
 
 Before claiming completion, check that the research question and model objects are explicit; every reported parameter has an identification or external-value justification; all calculations come from actual runs; solver and equilibrium diagnostics pass or failures are disclosed; targets and independent validation are distinguished; counterfactual closure and welfare assumptions are stated; and provenance and uncertainty are documented. Cite only sources actually verified and never invent empirical results or citations.
 
-## Optional applied reference
+## Choose by the decision at hand
 
-Load `references/evidence-to-equilibrium.md` on demand for reduced-form/structural integration, sufficient-statistics boundaries, spatial identification moments, or open/closed-city counterfactual closure. This reference distinguishes tutorial reading, primary-source checks and unexecuted software; it does not establish numerical validation.
+Read the relevant passage when the question arises. Do not run every check on every task.
 
-## Model onboarding
-
-For a minimal data-to-model onboarding map, toolkit scope and closure choices, also load `references/evidence-to-equilibrium.md`. Do not equate inversion, parameter identification and successful solver termination.
-
-## Topic-specific model and panel references
-
-- `references/spatial-equilibrium-implementation.md`: load for this topic; retain its model, reading-scope and implementation boundaries.
-- `references/dsge-solver-audit.md`: dynamic-model equation audits, distinguishing residuals from iterate changes, and tracing specification or parameter edits; includes continuous-time checks only where applicable.
-- `references/production-function-identification.md`: load for this topic; retain its model, reading-scope and implementation boundaries.
-- `references/frontier-efficiency-audit.md`: load for this topic; retain its model, reading-scope and implementation boundaries.
-- `references/discrete-choice-identification.md`: load for this topic; retain its model, reading-scope and implementation boundaries.
+- [Learn a paper by reconstructing timing, equations and prerequisites](references/model-onboarding.md).
+- [Decide whether an observed response can discipline a policy simulation](references/evidence-to-equilibrium.md).
+- [Separate preferences, beliefs, states and choice-set restrictions](references/discrete-choice-identification.md).
+- [Check model equations, residuals and paths rather than convergence flags](references/dsge-solver-audit.md).
+- [Evaluate production elasticities under endogenous input choice](references/production-function-identification.md).
+- [Distinguish inefficiency from noise and benchmark choices](references/frontier-efficiency-audit.md).
+- [Reconstruct spatial moments, matrix conventions and equilibrium normalization](references/spatial-equilibrium-implementation.md).
+- [Assess provisional latent-variable or capacity-policy examples](references/nber-frontier.md).

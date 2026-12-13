@@ -4,6 +4,13 @@ This repository is actively maintained. Significant changes to skill behavior, r
 
 The project uses a lightweight Semantic Versioning convention. During `0.x`, MINOR releases may include architectural or naming changes while the skill system is still stabilizing. Starting with `1.0.0`, standard SemVer compatibility rules apply.
 
+## [0.6.0] - 2026-12-13
+
+- Keep eight stable entrypoints. Move detailed review, production and application instructions into task-specific references. Separate design choices from implementation, observable consequences and identification.
+- Separate event windows, linked paths, panel classification and exhibit sequencing from broader references. Keep pointers at the original paths.
+- Distill new material against an existing decision and a boundary case. Distinguish coverage, correction and unresolved conflicts. Extend the empirical-to-model handoff with simulated contrasts, observational equivalence and policy sensitivity.
+- Add twelve paired manual reasoning checks. They are prompts and rubrics, not model scores.
+
 ## [0.5.1] - 2026-12-13
 
 - Check whether a sample quantile stabilizes at a mass point, whether pooled curves mask group differences, and whether a design can distinguish estimates across studies.

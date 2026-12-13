@@ -1,6 +1,6 @@
 # Econ Research Skills
 
-**Current version:** `v0.5.1`
+**Current version:** `v0.6.0`
 
 **Maintenance status:** Actively maintained
 
@@ -39,6 +39,17 @@ Organize by research function, not by individual estimator, language, or dataset
 - **Seminar support** is a live cross-cutting workflow, with deeper methodological work handled by the relevant module.
 
 Detailed methods and implementation conventions belong under their natural parent. For example, [preference elicitation](econ-research-design/references/preference-elicitation.md) lives under research design and [Stata conventions](econ-project-workflow/references/stata.md) under project workflow. Keep a small number of distinct top-level modules.
+
+### Where to make the next edit
+
+Pick the decision the new evidence changes. Read its entry and the named topical passage. There is no need to load every skill or follow every reference. The [distillation protocol](econ-project-workflow/references/knowledge-distillation.md) explains how to compare competing rules, keep sources and handle exceptions.
+
+| Question | Start here | Hand off when needed |
+| --- | --- | --- |
+| Is a proxy defensible? | [Construct and selection](econ-research-design/references/measurement-sensitivity-audit.md) | [Survey timing and codebook](econ-project-workflow/references/survey-measurement.md) → [observed classification](econ-descriptive-analysis/references/panel-transitions.md) → [risk-set identification](causal-inference/references/survival-riskset-audit.md) |
+| Are we seeing a flow or a changing stock? | [Linked paths and denominators](econ-descriptive-analysis/references/transition-paths.md) | [Event windows and selection](econ-research-design/references/event-window-audit.md) |
+| Can this estimate support a different policy? | [Design review](causal-inference/references/design-review.md) | [Observed targets, behavior and equilibrium](econ-structural-research/references/evidence-to-equilibrium.md) |
+| Is an existing result ready to present? | [Story to exhibits](econ-research-design/references/story-to-exhibits.md) | [Source reconciliation](econ-project-workflow/references/evidence-release.md), [revision decisions](econ-paper-writer/references/revision-decisions.md) or [talk structure](econ-slides/references/talk-structure.md) |
 
 ## Repository structure
 

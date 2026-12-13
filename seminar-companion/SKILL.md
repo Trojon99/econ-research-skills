@@ -102,48 +102,11 @@ Keep seminar-companion as a live workflow layer rather than duplicating detailed
 - For graph-first descriptive diagnostics, sample support, raw DID/DDD paths, seasonality, or parallel-trends figure construction, route to `econ-descriptive-analysis`.
 - For project implementation, repository structure, runtime, reproducibility, data flow, or code organization across Stata, Python, R, Julia, or mixed-language workflows, route to `econ-project-workflow`.
 - For drafting or revising paper prose from seminar materials, route to `econ-paper-writer`.
+- For identification of primitives, transition dynamics, counterfactual closure or welfare, use `econ-structural-research`.
 
 During the live seminar, keep the answer compact even when using these deeper frameworks. Surface the result of the routed analysis rather than reproducing another skill's full checklist unless the user asks for a full audit.
 
-## 5. Economics and causal-identification lens
-
-When the paper is empirical economics, actively track:
-
-- estimand and unit of observation;
-- treatment, comparison group, and timing;
-- source of identifying variation;
-- selection into treatment or sample;
-- pre-trends and anticipation when relevant;
-- treatment-effect heterogeneity and treatment timing;
-- exclusion restrictions for IV;
-- continuity/manipulation for RDD;
-- spillovers, equilibrium responses, and interference;
-- measurement and outcome construction;
-- standard-error level and dependence structure;
-- mechanism evidence versus reduced-form evidence;
-- external validity and institutional specificity.
-
-For DID/event-study designs, distinguish raw calendar trends from relative/event-time evidence. Treat a parallel-trends figure as an event-time/relative-time object when that is the design being discussed.
-
-Do not mechanically list all possible threats. Surface only those connected to the actual design.
-
-When a point requires a full causal-design audit, use the causal-inference skill as a complementary analysis if it is available.
-
-## 6. Questions worth asking
-
-When the user asks what they could ask the presenter, propose questions that are specific to the paper and answerable by the presenter.
-
-Prefer questions about:
-
-- the identifying assumption most exposed by the setting;
-- an alternative mechanism that could produce the same reduced-form result;
-- interpretation of the estimand;
-- a sample or institutional margin that changes the economic meaning;
-- a robustness or falsification exercise that discriminates between explanations.
-
-Avoid performative, vague, or generic seminar questions. Explain in one sentence why each proposed question matters.
-
-Do not label a concern as fatal unless the evidence actually supports that conclusion. Distinguish “I do not yet understand this” from “the design may fail here.”
+For the next question to ask in the room, consult [discussion checks](references/discussion-checks.md). Choose the one assumption or alternative most likely to change the interpretation; do not read out a checklist.
 
 ## 7. End-of-seminar synthesis
 

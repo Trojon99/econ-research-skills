@@ -1,6 +1,6 @@
 ---
 name: econ-slides
-description: Use when writing, revising, reviewing or rehearsing economics presentation slides.
+description: Prepare, review or rehearse economics talks and slides.
 ---
 
 # Econ Slides
@@ -20,7 +20,11 @@ Do not use this skill to write paper prose (use `econ-paper-writer`), to follow 
 - Render and look at every changed page before handing a deck over.
 - Respond in the author's language; write the slides in the language of the talk.
 
-## House conventions (defaults for every deck)
+## Scope of a layout pass
+
+For a layout-only request, preserve the wording, evidence and order unless a change is needed for readability. Use the supplied theme; otherwise use a 16:9 Beamer frame with an 11pt base. Rehearsal notes, a redesign of the argument and new analysis are separate deliverables. Do not invent them. Apply the narrative defaults below to new decks rather than rewriting a supplied deck just to fit a house style.
+
+## House conventions (defaults for new decks)
 
 1. 16:9, 11pt base; body text 10pt or larger, tables 9pt or larger; figures drawn at the size they are displayed. See [exhibits and projection](references/exhibits-and-projection.md).
 2. No agenda or roadmap slides unless the author asks.

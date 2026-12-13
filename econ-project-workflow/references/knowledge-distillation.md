@@ -19,6 +19,32 @@ Default destinations:
 
 Skills may contain sourced conceptual knowledge as well as procedures, but avoid burying reusable instructions in article summaries. Do not create one top-level skill per source. When a knowledge base is explicitly requested, use its established destination and existing subject notes; do not write to a vault implicitly. Sources, ledgers and topic knowledge are distinct objects, not copies of one another.
 
+## Edit a decision, not a reading list
+
+Start with a sentence: *When ___ is observed, choose ___ rather than ___ because ___; this changes if ___.* For a definition or result, instead name the object, assumptions, implication and the inference it does **not** permit. Extract separate claims if a source spans several decisions. Do not make an application, a software default or a compelling example a universal prerequisite.
+
+Locate the strongest existing answer by concept, synonyms and adjacent skills, not filename alone. Read the actual passage and the exception. Record the old and proposed answers to the **same** question privately. If a new source changes neither an action nor the understanding of a concept, keep its provenance without adding more instructions. Do not count restatements of the same primary study as independent support.
+
+| What changed? | Edit | What must survive? |
+| --- | --- | --- |
+| Already covered, including a different example | No parallel paragraph. Retain useful support in the private record. | The stronger existing check and its limits. |
+| A new diagnostic distinguishes two explanations | Put it next to the decision it changes. | The competing explanation and the observation that separates them. |
+| A rule fails on a subset | Narrow the original in place. | A case inside and one outside its domain. |
+| Sources appear to disagree | Align object, timing, units, population, version and assumptions. If unresolved, defer the disputed part. | Both scoped claims, their sources, and what would resolve the disagreement. |
+| Earlier guidance is wrong | Withdraw the invalid claim. Replace it only if the revised conditions are independently supported; otherwise defer the repair. Check dependent examples and templates. | Evidence for correction, prior wording in private history and a regression case that catches the original error. |
+
+These are editorial decisions, not extra schema statuses. Map them to the existing lifecycle below. Keep raw excerpts, prior wording, source IDs and review notes private. Use one primary home per decision; write short pointers in other skills only when they change the task handoff.
+
+- **Construct → implementation → observed consequence → identification.** Research design decides whether the measure represents the concept. Project workflow checks the questionnaire, date, unit, joins and missing codes. Descriptive analysis shows the same-sample recode and subsequent sample change. Causal inference asks whether misclassification, risk-set selection or altered timing changes the counterfactual. A monthly row copied from a quarterly interview is not a newly measured month. A dated retrospective month-by-month report is a different case: verify the reference months and recall error rather than discarding it solely because interviews are quarterly.
+- **Observed response → model → policy.** The causal design defines the response. Structural research must reproduce its observation and estimation rules before using it as a target, and justify what transports. An exhibit or manuscript may shorten the description, not change the contrast.
+- **Presentation → review.** Writing owns claims against verified sources, slides own readability and talk structure, and seminar support owns the live question. A layout fix is not permission to re-estimate or strengthen a claim.
+
+Before promoting a consequential change, try the positive case and a minimally different case where the conclusion should change. Record what happened and the limit of the check. A conceptual walkthrough does not count as an independent model trial. If a counterexample fails, narrow the rule or defer it. On the next intake, revisit open conflicts only if the new material could settle them. No edit is a valid outcome.
+
+Keep the entry short: trigger, decision, material pitfall, output and a specific route. Extend an existing section before opening a new reference. Split only when readers can need one question without the other. Preserve old paths with meaningful guidance, retarget dependent links and test discovery from the entry. A growing list of titles or a duplicated checklist is a reason to consolidate, not to build another index.
+
+For a brief learning receipt, state what was actually read, the decision that changed (before → after), the exception or remaining uncertainty, the exact destination and what was checked. Report private-only, installed, published and pending changes separately.
+
 ## The interleaved loop
 
 Work on a small coherent group, then synthesize before expanding the corpus. Save partial progress before long retrieval, delegation or extraction. For a forwarded source, return useful reading and initial candidates without waiting for an entire book or archive.
@@ -65,7 +91,7 @@ Treat `validation.level` as an evidence declaration, not a universal ranking of 
 
 - `reading_only`: source read, but no independent primary/documentation or execution check recorded.
 - `primary_checked`: relevant original sections or official documentation checked.
-- `numerically_checked`: an explicitly recorded calculation or counterexample checked, not necessarily software replication.
+- `numerically_checked`: an actual calculation with recorded inputs, result and scope. A source calling a counterexample “verified” is not a calculation by the reader. A purely logical counterexample can overturn a claim without any numerical validation. Record the reasoning and only the reading or primary-source work actually done. Excluding the offending example by assumption does not prove the amended rule.
 - `executed`: the particular implementation ran with recorded code and software versions; it does not certify the entire method.
 
 A lesson can be useful at more than one level. Decide promotion from support for the precise statement, not from a blanket label threshold: a stable definition or carefully delimited conceptual distinction may be integrated as reading_only, while an unresolved identification claim may need further checking even when some associated documentation is primary_checked. Preserve the declared level and source scope; do not relabel an entire chapter because one formula, figure or help page was checked. A numerical example supports its stated calculation or counterexample, not a general theorem. Do not execute code merely to upgrade a label. If assumptions, source versions or implementations change, reopen the corresponding lesson even if earlier execution passed. Follow errata and version changes when a lesson is next materially used; do not invent a universal expiry period.
