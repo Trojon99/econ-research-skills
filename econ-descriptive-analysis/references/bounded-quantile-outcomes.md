@@ -13,6 +13,8 @@ ZIB总体均值=(1-zi)*mu；ZOIB=(1-zoi)*mu+zoi*coi。变量影响两部分时�
 posterior_epred抽的是条件期望的不确定性，不含新观测残差；re_formula=NA排除组效应不等于按随机效应分布积分。AME与均值协变量处对比不同。来源：1659/1660；[brms官方families](https://paulbuerkner.com/brms/articles/brms_families.html)、[epred文档](https://paulbuerkner.com/brms/reference/posterior_epred.brmsfit.html)。未核教程所有应用文献或运行模型。
 
 ## 3. QR、QTE和个人效应不可互换
+先看目标概率落在分布函数跳跃的内部还是平台上。若 0 和 1 各占一半，按下分位数定义，总体中位数取 0；但独立同分布抽样时，任何奇数样本量下，1 占多数的概率都由对称性等于一半。样本中位数不会集中到 0。若 0 占六成，中位数仍为 0，样本多数却会随样本增大而稳定。报告分位点两侧的累计概率，区别定义约定和估计稳定性。
+
 条件QR、边际QTE、complier LQTE与ITE分布不同；低分位提高不保证固定底部那批人获益，跨状态排序需额外限制。历史档案的征兵/存活/留存和暴露测量不会被QR自动修复。IV单调性针对处理，不是所有人结果同向；Wald分母是工具引起的处理概率差，不是结果差，更不是通用LQTE公式。
 
 来源：[1529](https://www.lianxh.cn/details/1529.html)；[2021作者预印本](https://arxiv.org/pdf/2108.06055) §§2.1–2.2、4。2023正式版未读，暴露年龄组差异记版本冲突不擅判最终错误；未复现。

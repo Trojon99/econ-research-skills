@@ -5,13 +5,13 @@ Use when drawing, adapting or checking figures and tables for slides or posters,
 ## Sizing for projection
 
 - A 16:9 Beamer page is about 16 × 9 cm, roughly half the linear size of a default PowerPoint slide, so Beamer point sizes appear about twice as large on screen: 10–11pt in Beamer reads like 20–22pt in PowerPoint. Use an 11pt base, body text at 10pt or larger and table text at 9pt or larger.
-- With `aspectratio=169` and an 11pt standard theme the text block is about 6.0 × 3.4 in. Check the actual `\textwidth` and `\textheight` of the template before drawing figures.
+- Measure `\linewidth` at the point of inclusion and subtract titles, notes and footer space from the available frame height. A 16 cm page with 1 cm margins on each side leaves only 5.51 inches across, less inside a column.
 - Shrink content, not type. Split a crowded slide; cut rows that the claim does not need.
 - Render every changed page after compiling twice. Overflowing boxes, a title running into the frame edge, a note pushed off the page, wrapped table rows and a word split across lines in a diagram box are visible only in the render. Treat any overfull-box warning as a defect.
 
 ## Figures for slides
 
-- Draw each figure at the size it is displayed. A figure that will fill about two-thirds of the text height is drawn about 5.5–6 in wide and 2.2 in high, with 9–11pt text, and included at that size. A paper figure scaled down to fit loses its tick labels on a projector; redraw it from its saved plot data or documented output and keep the paper version for a backup.
+- Draw each figure to fit that space with 9–11pt labels at final size. Scaling a six-inch plot to 5.51 inches turns 9pt labels into roughly 8.3pt. Redraw from saved plot data or documented output and keep the paper version for backup.
 - Use one colour per group across the whole deck and label lines directly at their ends instead of using a legend box.
 - Mark the event or policy date, and shade any period with a special role (the month that defines the groups, a period excluded from the comparison) with a short label.
 - Keep only the panel elements the claim needs. Sample counts under an axis, secondary panels and long notes go to the paper version.

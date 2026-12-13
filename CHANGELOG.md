@@ -4,6 +4,11 @@ This repository is actively maintained. Significant changes to skill behavior, r
 
 The project uses a lightweight Semantic Versioning convention. During `0.x`, MINOR releases may include architectural or naming changes while the skill system is still stabilizing. Starting with `1.0.0`, standard SemVer compatibility rules apply.
 
+## [0.5.1] - 2026-12-13
+
+- Check whether a sample quantile stabilizes at a mass point, whether pooled curves mask group differences, and whether a design can distinguish estimates across studies.
+- Clarify how slides convey uncertainty: verify star thresholds and judge precision against economically meaningful effects. Select comparisons by design, label transformed outcomes and measure the space for figures in the actual layout.
+
 ## [0.5.0] - 2026-12-11
 
 - New skill [econ-slides](econ-slides/SKILL.md) for writing, revising, reviewing and walking through economics talk decks and posters. Its house conventions apply to every deck by default: projection sizing with figures drawn at displayed size, no roadmap slides, a story-style background, a short-answers slide after the questions with a conclusion that repeats the same pairs, finding-style titles, one sources slide and one significance legend, separately numbered backups and the thank-you slide last.

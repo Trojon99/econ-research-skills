@@ -28,7 +28,7 @@ Do not use this skill to write paper prose (use `econ-paper-writer`), to follow 
 4. Research questions, then a short-answers slide immediately after; the conclusion repeats the same question–answer pairs.
 5. Slide titles state the finding, not the section name.
 6. No per-slide source lines; collect sources on one slide in the backup section.
-7. One significance legend for the whole deck, defined on the estimation slide, including the 10 percent level whenever any shown estimate falls there.
+7. If using stars, define one legend on the estimation slide. Use only verified categories; an interval-only source can stay interval-only.
 8. Backups after the conclusion, numbered separately; the thank-you slide is the last page.
 9. Slides cut from a deck are kept in a separate file next to it, not deleted.
 

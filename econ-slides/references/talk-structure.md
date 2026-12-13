@@ -40,14 +40,14 @@ Use when outlining or revising the order and content of an economics deck. Every
 ## Estimation slide
 
 - Give the regression in one line and define the key coefficient in words ("how much more group 1 changed than group 0"). Put weighting and clustering in the note; the audience needs them to read the stars.
-- Define the significance legend once for the deck. Include the 10 percent level whenever any displayed estimate has 0.05 ≤ p < 0.10, or show that estimate's p-value instead. If the paper reports intervals only, say that the stars were added for the talk.
+- Match stars to the underlying test and check the source legend before translating symbols. For a verified 0.05 ≤ p < 0.10, include that category or print the p-value. A 95% interval spanning zero alone cannot tell you whether to add a 10% star. Keep the interval and its stated level rather than guessing from rounded endpoints.
 - Define each headline rate: its unit (events, people, person-months), its conditioning and its denominator. The audience will ask what a percentage is a percentage of.
 
 ## Main result and its checks
 
 - Show both groups before and after, and say which cell moved. "The gap comes from the comparison group's decline" and "the treated group rose" are different stories with different implications.
 - When the outcome is measured over a follow-up window, pre-period cohorts whose window crosses the policy date are partly exposed. Add a row that keeps only cohorts whose whole window ended before the policy, beside the main estimate.
-- If richer controls, fixed effects or balancing weights leave the estimate as large or larger, put those rows in the main-result table rather than only in a later robustness slide. Do not add post-event variables that are themselves channels (outcomes measured after the event); be ready to say why they are excluded.
+- Ask which reported adjustment best addresses the main identification concern. Would you still show it if the estimates traded places? Put that comparison next to the baseline even when it weakens the result. Flag changes in sample, target population or estimand. Keep post-event channels out of controls for the total effect and explain why.
 - For a decomposition or an outcome that does not condition on the event, show the treated group's numbers beside the comparison group's even when only one group is decomposed. Equal baselines are themselves evidence.
 - When converting a rate into an intuitive unit (per 100 people per year), say it is approximate and state the conversion.
 - Report the number of events behind a rate that moves a lot. A large denominator does not make a rate stable if few events drive it; say so before the audience asks.
@@ -57,9 +57,9 @@ Use when outlining or revising the order and content of an economics deck. Every
 
 - Lay out the interpretation as one chain for each group (event → what absorbs it → outcome). If the chain implies that something worsened for everyone after the change, say what, because a difference-in-differences reading requires the treated group to have been heading the same way.
 - When mechanism evidence is shown, give each link its own slide: the title states the check, the box states the finding. End with a table of prediction → finding → fits.
-- Report a non-significant estimate whose sign matches the story as "same direction, imprecise", with its interval or p-value. Do not count it as confirmation. Where the most direct test is null and only a derived measure leans the right way, say which is which.
+- A sign in the predicted direction is not confirmation. Show the direct test separately from any derived measure. If the mechanism requires a response of at least one percentage point, a 95% interval of [−0.02, 0.06] points challenges that magnitude while [−1.92, 5.92] leaves it open. Justify the benchmark independently. A non-significant p-value alone tells you neither how precise the estimate is nor whether the effect is negligible.
 - When groups are defined by a status measured at a date, an outcome measured at that same date is mechanically extreme for the selected groups. Do not use that period as "before"; keep a backup that shows the artefact.
-- Coefficients from regressions of `log(x + 1)` on outcomes with many zeros mix the extensive and intensive margins and depend on the units of `x`. Report their sign and precision, not percentage changes.
+- Label the original units when the outcome is `log(1 + Y)` or `asinh(Y)`. With zeros, switching units can even reverse a transformed mean contrast. Report it with uncertainty on its own scale, not as a percentage. For claims about participation or average levels, use the corresponding reported estimates; restricting to positive outcomes can select different people across groups.
 - A null difference across a subgroup split is "no evidence of concentration", not proof of a uniform effect.
 - If the author chooses to present the interpretation without its supporting checks, phrase it as the authors' reading ("our reading is ...") rather than as a finding.
 

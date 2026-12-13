@@ -40,6 +40,8 @@ Ask:
 7. **Feasibility:** Can the largest uncertainty be tested before major investment?
 8. **Audience:** Which economists would update, and why?
 
+If the contribution hinges on a difference from an earlier estimate, align the populations, units and estimands first. Plan for the precision of the **difference**: add the two sampling variances and subtract twice the covariance. Overlapping samples can make independence implausible. A fixed theoretical benchmark adds no sampling variance. For independent estimates with anticipated standard errors of 0.02 and 0.04, the gap has a standard error of about 0.045. A two-sided 5% normal test has only about 20% power against a gap of 0.05. If that gap matters economically, non-rejection would do little to establish agreement.
+
 For a claim about protection during a transition, start with the pre-policy population at risk. Cross the subsequent transition (changed/stayed) with the protection outcome (retained/lost); keep unknown endpoints explicit. Estimate all four joint probabilities on the same denominator and identify which cell accounts for the aggregate change. A decline in “changed and lost” need not mean more people “changed and retained”: fewer transitions, replacement coverage or differential observation can give a different economic interpretation. Do not infer individual counterfactual moves from net cell changes. If the distinguishing cell is too imprecise, report a useful decomposition, not a demonstrated mechanism.
 
 State the strongest objection before endorsing the claim.
