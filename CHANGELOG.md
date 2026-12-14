@@ -4,6 +4,12 @@ This repository is actively maintained. Significant changes to skill behavior, r
 
 The project uses a lightweight Semantic Versioning convention. During `0.x`, MINOR releases may include architectural or naming changes while the skill system is still stabilizing. Starting with `1.0.0`, standard SemVer compatibility rules apply.
 
+## [0.6.2] - 2026-12-15
+
+- Bound first returns within a time window from feasible histories and distinguish coverage of a parameter from coverage of a set.
+- Check the baseline risks behind a marginal risk ratio, the geography behind a district rate and the elapsed time behind a panel lag.
+- Adapt exhibit order to what readers need to interpret each result.
+
 ## [0.6.1] - 2026-12-14
 
 - Separate confirmed events from known event dates, check person-time denominators and bound adjusted contrasts using outcome weights.

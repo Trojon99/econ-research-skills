@@ -59,7 +59,7 @@ Prefer deterministic outputs given the same intended inputs and code.
 - For public-use microdata acquisition, distinguish file-format compatibility suffixes from release currency. An older `_v13` Stata file may coexist with a corrected unsuffixed DTA; verify the official current download link and release notes, and record Last-Modified and hashes rather than selecting on suffix alone.
 - Validate compressed archives through end-of-stream/CRC, not just HTTP success or Content-Length. A provider-hosted gzip can itself be truncated while matching its advertised size; retain failure evidence and try the independently published official ZIP, then verify its CRC and native statistical-software readability.
 - For fixed-width conversion, derive column positions, string identifiers, implied decimal scales and sentinel handling from the matching official layout. Compare raw-record samples and file dimensions with native-software reads; file extension changes and plausible summary statistics do not establish a correct conversion.
-- Make order-sensitive panel/sequence operations explicitly sort/index data before using lags/leads or analogous operations.
+- Sort by unit and time, then check the horizon. For a calendar lag or lead, match the unit at the exact requested date and flag an absent match. Two reports two years apart can supply a two-year change but not two annual changes. If the comparison is with the last report instead, use the preceding observation within the unit and retain the elapsed time.
 - Keep coarse progress messages for long jobs so failures can be localized.
 
 ## 5. Cross-language handoffs
