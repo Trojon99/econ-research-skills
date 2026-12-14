@@ -4,6 +4,10 @@ This repository is actively maintained. Significant changes to skill behavior, r
 
 The project uses a lightweight Semantic Versioning convention. During `0.x`, MINOR releases may include architectural or naming changes while the skill system is still stabilizing. Starting with `1.0.0`, standard SemVer compatibility rules apply.
 
+## [0.6.3] - 2026-12-15
+
+- Distinguish delivery from absorption of shared information when interpreting randomized add-on interventions.
+
 ## [0.6.2] - 2026-12-15
 
 - Bound first returns within a time window from feasible histories and distinguish coverage of a parameter from coverage of a set.
