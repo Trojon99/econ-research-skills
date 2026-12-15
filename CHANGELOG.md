@@ -4,6 +4,11 @@ This repository is actively maintained. Significant changes to skill behavior, r
 
 The project uses a lightweight Semantic Versioning convention. During `0.x`, MINOR releases may include architectural or naming changes while the skill system is still stabilizing. Starting with `1.0.0`, standard SemVer compatibility rules apply.
 
+## [0.6.4] - 2026-12-16
+
+- Check selection into published comparisons and identify whose variation drives a within-person slope.
+- Distinguish marginal from conditional odds ratios, individual mediator changes from net shifts, and repeat-choice forecasts from population predictions.
+
 ## [0.6.3] - 2026-12-15
 
 - Distinguish delivery from absorption of shared information when interpreting randomized add-on interventions.
