@@ -4,6 +4,11 @@ This repository is actively maintained. Significant changes to skill behavior, r
 
 The project uses a lightweight Semantic Versioning convention. During `0.x`, MINOR releases may include architectural or naming changes while the skill system is still stabilizing. Starting with `1.0.0`, standard SemVer compatibility rules apply.
 
+## [0.6.5] - 2026-12-17
+
+- Show how two-way fixed effects can give individual slopes negative weights and how significance filters inflate imprecise benchmark estimates.
+- Locate occurrences from overlapping recall windows and ask which bias an insignificant diagnostic rules out.
+
 ## [0.6.4] - 2026-12-16
 
 - Check selection into published comparisons and identify whose variation drives a within-person slope.

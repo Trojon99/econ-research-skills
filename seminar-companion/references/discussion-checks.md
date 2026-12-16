@@ -36,6 +36,8 @@ Prefer questions about:
 - a sample or institutional margin that changes the economic meaning;
 - a robustness or falsification exercise that discriminates between explanations.
 
+When a presenter cites an insignificant pre-trend, placebo, balance or competing-mechanism estimate as ruling out a threat, ask what bias its confidence interval excludes, in the units of the main estimand. With a main effect of 0.10 (SE 0.03) and a same-unit placebo of 0.03 (SE 0.05), the placebo interval, about [−0.07, 0.13], contains a bias as large as the effect, so the check is inconclusive rather than reassuring. A covariate imbalance or a placebo on another scale needs a stated mapping first, such as an assumed outcome slope on the covariate; a single pre-period coefficient also needs an extrapolation rule before it bounds post-period bias. An inconclusive check does not show that the design fails, and a tight null speaks only to the tested violation and mapping.
+
 Avoid performative, vague, or generic seminar questions. Explain in one sentence why each proposed question matters.
 
 Do not label a concern as fatal unless the evidence actually supports that conclusion. Distinguish “I do not yet understand this” from “the design may fail here.”
