@@ -16,6 +16,8 @@
 
 区分 E[log(1+Y)|X]、log(1+E[Y|X])和原尺度条件均值。非负/零值多只是入口，须写明条件均值模型。指数均值下的两组两期共同时间结构是同比例变化，不是水平DID的同绝对增量；换尺度改变参数和反事实含义。处理为二元且共同相对效应模型具有可信因果解释时，再讨论 exp(beta)-1；连续剂量与异质效应另定义目标。筛选Y>0不自动识别因果内涵边际。
 
+跨年金额先写明名义值还是按哪种价格指数（名称、基期、年/月口径）折算的实际值。2×2中名义DID = P₁×实际DID + (P₁−P₀)×基期实际组差：基期组差200、价格涨10%，实际效应为零时名义DID仍为20；稳定通胀还会让名义水平组差在前期逐年扩大，看似前趋势。对数OLS含时期固定效应时，全国统一平减指数被时期效应吸收；随地区与时间变化的指数不会被吸收。固定名义门槛（如收入≥5万美元）会被通胀推移：实际分布不变、年通胀3%，五年后门槛实际值约为原来的0.86。按贫困线百分比定义资格时，HHS poverty guidelines 第t年版由t−2年Census统计阈值按CPI-U调到t−1年价格（2026年版=2024年阈值经2024–2025年CPI-U调整），按项目实际采用的版本和生效日期匹配，不与统计用的poverty thresholds混用；见[ASPE Poverty Guidelines](https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines)。
+
 PPML无需真实Poisson分布，但仍需正确条件均值及适当推断。记录 `e(N_full)`、`e(num_singletons)`、`e(num_separated)`、最终样本和收敛；零值可进入不等于每个零值必保留。来源：[连享会1809](https://www.lianxh.cn/details/1809.html)；[Cohn–Liu–Wardlaw作者稿](https://faculty.mccombs.utexas.edu/jonathan.cohn/papers/Count_data%202022aug10.pdf) §1.1–1.5；[ppmlhdfe官方help](https://scorreia.com/help/ppmlhdfe.html) Background/Stored results。未独立核验教程应用原表，未运行命令。
 
 ## 3. 分批处理：对齐比较、支持和聚合权重
