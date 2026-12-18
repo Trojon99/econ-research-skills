@@ -4,6 +4,11 @@ This repository is actively maintained. Significant changes to skill behavior, r
 
 The project uses a lightweight Semantic Versioning convention. During `0.x`, MINOR releases may include architectural or naming changes while the skill system is still stabilizing. Starting with `1.0.0`, standard SemVer compatibility rules apply.
 
+## [0.6.7] - 2026-12-19
+
+- Estimate survey subgroups as domains on the full design, test rather than assume seam–season collinearity, and classify at-most-once events from overlapping recall windows.
+- State the tie convention behind the few-cluster wild bootstrap p-value floor, and note that deflating money outcomes can change a pooled PPML coefficient.
+
 ## [0.6.6] - 2026-12-18
 
 - Classify occurrence within a target period from overlapping recall windows, weight cross-products in fixed-effects slope decompositions, and keep variance totals when reducing partitioned cells.
