@@ -44,6 +44,8 @@ psmatch2默认ATT、ATE显式；_weight在ties/k-NN和kernel有不同归一语�
 
 分层估计Σ_k q_k(Ȳ1k−Ȳ0k)，q取总体/treated/control的strata份额分别对应ATE/ATT/ATU目标；标签不改变权重。IPW的D/e、(1−D)/(1−e)是ATE型；ATT用treated均值减control odds e/(1−e)加权均值。HT与两臂各自归一的Hájek不是有限样本同一估计器。trim须重算保留集合的归一量、说明改变的目标和支持，不固定一个经验区间为通用最优。
 
+二元D对Y回归、控制互斥穷尽的分层虚拟变量而不含D×层交互时，D系数=Σ_k ω_k τ_k，ω_k∝P(k)e_k(1−e_k)，e_k为层内处理比例；ATT权重∝P(k)e_k，ATE权重∝P(k)。e_k为0或1的层权重为零，回归照常运行，支持缺口被静默跳过。例：两层等大，e=0.5/0.9，τ=1/3：ATE=2，ATT=16/7，OLS=26/17，落在两者之外。按逆抽样概率加权只把P(k)换成总体份额，e_k(1−e_k)仍在：总体份额0.8/0.2时加权OLS=127/109，总体ATE=1.4。目标为ATE或ATT时，在共同支持上按层估τ_k再按目标份额聚合，或用完整D×X交互的回归调整、IPW、AIPW；仍报未交互OLS时并列其隐含ω_k。各层τ_k相同或e_k相同时三者重合。见 [Angrist (1998)](https://doi.org/10.2307/2998558) pp.255–256；加权与否的诊断见 [Solon、Haider、Wooldridge (2015)](https://doi.org/10.3368/jhr.50.2.301)。
+
 有放回M近邻ATT中，treated各权重1/N_T，control j按复用次数K_j负载−K_j/(M N_T)；ties/变动M须按实际映射重构，不能将共享donor的pair差当独立。bias correction拟合相应反事实臂的响应面，不由全样本任意Y~X回归自动给出μ0；AIPW的特定增广性质与任意matching加回归不同，其推断须含nuisance步骤而非最后一步朴素SE。
 
 固定M近邻的普通n-out-of-n bootstrap不能默认有效；这不是一切PS估计/加权方法的禁令。Lin–Han所读arXiv v2的发散M结果另有IID、strong overlap、密度/支持几何及M速率限制；bias-corrected推断还需其光滑和估计率条件。不能将固定5邻居换个bootstrap标签就套用，也不直接推广到ATT、簇相关或任意估计PS。

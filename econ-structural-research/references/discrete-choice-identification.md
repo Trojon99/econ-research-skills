@@ -25,7 +25,7 @@ mscologit是多量表各有切点、共同潜在斜率/尺度的模型，不是�
 
 feologit BUC将cutoff二分后的条件likelihood堆叠，复制不增加独立个体，SE仍按原panel聚类；BUC-tau另加共同阈值/位置限制。明确switchers、seed及复制数。其logitmarg为以结果累计频率构造的ME at the average，不是个体AME或协变量均值处ME；thresholds后将固定效应设共同代理的predict/margins仅是suggestive，不把它当已识别个人概率效应。
 
-先选概率/odds与差值/比率：二元变量有限差分、连续变量交叉导数；logit的exp(交互系数)是条件odds比之比，不是概率DID或自动因果异质性。连续导数还含link曲率。跨组原始logit/probit系数混合斜率与latent scale；二元logit误差logistic、probit normal，与MNL的极值utility误差区分。可以探索多尺度/事后机制，但说明共同或各自平均分布，不用选中尺度抢定研究story。
+先选概率/odds与差值/比率：二元变量有限差分、连续变量交叉导数；logit的exp(交互系数)是条件odds比之比，不是概率DID或自动因果异质性。组别×时期DID中的交叉差也不是ATT，见 causal-inference 技能中 DID 目标敏感性参考的第2节。连续导数还含link曲率。跨组原始logit/probit系数混合斜率与latent scale；二元logit误差logistic、probit normal，与MNL的极值utility误差区分。可以探索多尺度/事后机制，但说明共同或各自平均分布，不用选中尺度抢定研究story。
 
 ### 原源与阅读边界
 

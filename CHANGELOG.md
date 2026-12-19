@@ -4,6 +4,11 @@ This repository is actively maintained. Significant changes to skill behavior, r
 
 The project uses a lightweight Semantic Versioning convention. During `0.x`, MINOR releases may include architectural or naming changes while the skill system is still stabilizing. Starting with `1.0.0`, standard SemVer compatibility rules apply.
 
+## [0.6.8] - 2026-12-20
+
+- Impose the tested value in wild restricted bootstraps, interpret logit DID and uninteracted OLS weights correctly, and state units and denominators for log(1+Y) and percentage DID effects.
+- Date first occurrence within a horizon from overlapping recall windows, and state the family size behind a highlighted significant estimate.
+
 ## [0.6.7] - 2026-12-19
 
 - Estimate survey subgroups as domains on the full design, test rather than assume seam–season collinearity, and classify at-most-once events from overlapping recall windows.
