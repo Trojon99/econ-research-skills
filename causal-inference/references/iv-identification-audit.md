@@ -6,6 +6,8 @@
 
 分别写工具分配、工具到处理的边际、对结果的其他渠道；2SLS系数不自动是ATE。F>10不通用，零相关检验与偏误/尺寸准则不同。一般KP统计量不能机械套Stock–Yogo临界值；多内生变量须匹配协方差与目标。强度预检验后切换推断本身也影响整体尺寸。AR/CLR等置信集可能无界、分段或为空，不能只报常规有限区间。
 
+单工具、单内生变量时，“F>10后看|t|>1.96”不是5%检验：真正5%水平要求F>104.7，保留F>10门槛则临界值须升到3.43。可改用随观测F调整临界值的tF程序，或用恰好识别时不受工具强度影响的AR检验；F很小时区间无界，说明信息不足，不是计算失败。第一阶段F与2SLS标准误用同一类方差（异方差稳健、聚类等）。按F挑选或丢弃规格本身会扭曲覆盖率，整个规格搜索都要写明。来源：[Lee–McCrary–Moreira–Porter, arXiv 2010.05058摘要](https://arxiv.org/abs/2010.05058)；tF调整因子表值本次未核，使用时查原文表。
+
 `weakivtest2`为偏误准则强度检验，不是beta弱稳健置信集；当前help与旧教程默认不同须记录渠道版本。LIML、GMM与2SLS是不同估计器。来源：[1504](https://www.lianxh.cn/details/1504.html)、[1351](https://www.lianxh.cn/details/1351.html)；[Lewis–Mertens 2022作者稿](https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1020.pdf) 模型/步骤；[作者help](http://fmwww.bc.edu/RePEc/bocode/w/weakivtest2.sthlp)；[Stata后估计](https://www.stata.com/manuals/rivregresspostestimation.pdf?public=1) firststage/weakrobust。最终修订证明未全对照，1351原论文只作者元数据/摘要。
 
 ## 2. Formula/shift-share：冲击与暴露的识别路线分开
