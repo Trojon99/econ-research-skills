@@ -66,6 +66,7 @@ Use when outlining or revising the order and content of an economics deck. Every
 ## Limitations, cuts and backups
 
 - Keep each material limitation on a slide, in a backup, or in a prepared answer. When the author removes one, name once the claims that lose their support on the slides and how the question would be answered if raised; then follow the author's choice.
+- When checks are cut for a shorter slot, remove redundant agreeing checks before one that materially narrows, weakens or reverses the headline. Keep that result on the main slides or as one line beside the main result, and apply the traded-places test above to the cut itself. Judge the gap from the difference and its standard error, not from overlapping intervals: estimates of 10 (SE 3) and 2 (SE 4) differ by 8 with SE 5.0 if independent but 2.6 at correlation 0.75, which is common when they share a sample. An imprecise check consistent with both (2, SE 12) can go to the backups labeled inconclusive. A specification that changes the estimand or population is reported as a different result, not as fragility.
 - Keep cut slides in a separate file beside the deck so they can be restored.
 - Choose backups by the questions most likely to be asked (pre-trends, where the unobserved cases went, measurement timing, the closest rival explanation). Number them separately so the page count shows the talk length.
 - If per-slide source lines are removed, collect the sources on one slide. If that slide is also removed, remind the author that cited facts now have no attribution in the deck.
