@@ -4,6 +4,10 @@ This repository is actively maintained. Significant changes to skill behavior, r
 
 The project uses a lightweight Semantic Versioning convention. During `0.x`, MINOR releases may include architectural or naming changes while the skill system is still stabilizing. Starting with `1.0.0`, standard SemVer compatibility rules apply.
 
+## [0.6.11] - 2026-12-22
+
+- Match the numerator and denominator when converting a borrowed reduced-form effect into a simulation elasticity, evaluate incentives at entrants' margin, avoid ratios with near-zero denominators, and read equal-weight specification grids as sensitivity rather than sampling distributions.
+
 ## [0.6.10] - 2026-12-22
 
 - Correct relative-effect and two-report bound statements under binary misclassification, and separate single-period error rates from transition misclassification.

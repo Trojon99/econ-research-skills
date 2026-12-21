@@ -1,6 +1,6 @@
 # Econ Research Skills
 
-**Current version:** `v0.6.10`
+**Current version:** `v0.6.11`
 
 **Maintenance status:** Actively maintained
 
