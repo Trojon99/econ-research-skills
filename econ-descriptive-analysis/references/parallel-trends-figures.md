@@ -135,6 +135,8 @@ Do not default to a conventional TWFE lead-lag plot when treatment effects may d
 
 Also inspect event-time support and cohort composition. Long leads/lags may be identified by a shrinking and changing set of cohorts.
 
+The same composition artifact arises with a common policy date whenever units enter or leave the panel. For a raw mean plot by event time from an unbalanced panel, show the number of contributing units at each relative period and add a companion restricted to units observed throughout a fixed window. A level change where the contributing set changes is not a pre-trend or a policy effect until it survives that version. Example: unit A is observed at −3 to 0 with outcome 10 and unit B at −1 to +2 with outcome 20; pooled means of 10, 10, 15, 15, 20, 20 suggest a pre-trend and a jump although neither outcome changes, while the fixed window [−1, 0] is flat. The balanced window describes stayers and can mislead if exit depends on outcomes, so report both with the window and units retained. Unit fixed effects absorb composition in levels but not trend differences between entering and exiting units.
+
 ## Stata implementation patterns
 
 ### A. Raw trend data and figure
