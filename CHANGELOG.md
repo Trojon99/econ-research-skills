@@ -4,6 +4,11 @@ This repository is actively maintained. Significant changes to skill behavior, r
 
 The project uses a lightweight Semantic Versioning convention. During `0.x`, MINOR releases may include architectural or naming changes while the skill system is still stabilizing. Starting with `1.0.0`, standard SemVer compatibility rules apply.
 
+## [0.6.13] - 2026-12-24
+
+- State what the Ding–Li bracket compares and under which observable conditions, distinguish standardized lagged-outcome adjustment from a pooled common-slope regression, and test baseline-level dependence on a non-overlapping earlier period.
+- Flag regression-to-the-mean bias from matching on pre-period levels before DID, correct the randomized DID versus ANCOVA precision comparison for unequal variances and allocation, and evaluate solver residuals off the solution grid.
+
 ## [0.6.12] - 2026-12-23
 
 - Correct specification counts and the small-denominator statement in the borrowed-elasticity section, and check each outcome's own baseline rate and the implicit aggregation weights before reusing an elasticity.
