@@ -24,8 +24,8 @@ Preserve the complete skill bundle, including references, templates, assets, and
 1. Work in a clean checkout and review the base revision and pending changes.
 2. Preserve existing skill content unless a substantive edit is intended and explained.
 3. For behavior or module changes, update `VERSION`, README version/date and catalog, and the newest changelog entry together. New module additions during `0.x` use a MINOR bump.
-4. Run `python3 scripts/validate_repository.py` and `python3 -m unittest discover -s tests -v` from the repository root.
-5. Review `git diff --check` and the exact staged diff before committing. Verify remote state after pushing.
+4. Run [all local checks](README.md#versioning-and-maintenance) from the repository root, including the graph tests outside `tests/`. For a bug fix, reproduce it first and keep the test. Exercise changed examples as a reader would.
+5. Review `git diff --check`, `git diff --cached --check` and the exact staged diff before committing. Verify remote state after pushing.
 
 The validator checks packaging: version agreement, required entrypoint metadata, unique names and matching slugs, catalog coverage, and local inline Markdown file links. It is not a general YAML parser and does not verify external URLs, reference-style links, anchors, research claims, citations, identification, or computation results. Changes to full YAML or substantive methods require appropriate additional review.
 
@@ -46,7 +46,7 @@ Use [the shared protocol](econ-project-workflow/references/knowledge-distillatio
 
 When integrating a new lesson, compare the existing topic, record duplicate/extension/narrowing/conflict/replacement, and retire replaced wording rather than accumulating incompatible rules. Keep source locators, versions, assumptions and limits with each meaningful claim. A checked implementation is not a universal method guarantee. The empty template is a zero-coverage starting point, not evidence of completed learning.
 
-Run the dependency-free learning-ledger checker on new task records and the complete unittest suite when changing its contract. Update schema, template, implementation and tests together. CI runs structure and integrity checks only. Use [manual reasoning cases](evaluations/README.md) for consequential behavior changes and preserve actual outputs/rubric review separately; do not say the assistant passed because the case file exists.
+Run the dependency-free learning-ledger checker on new task records and the complete unittest suite when changing its contract. Update schema, template, implementation and tests together. CI checks packaging, fixture structure and selected software behavior. Use [manual reasoning cases](evaluations/README.md) for consequential behavior changes and preserve actual outputs/rubric review separately; do not say the assistant passed because the case file exists.
 
 Do not publish a private ledger, source body, book chapter, evaluation response or overlay. A public template must contain placeholders or clearly labeled synthetic examples rather than private research or invented completed evidence. Short descriptions should expose a self-contained trigger in the discovery window; preserve detailed trigger coverage in the skill body.
 
@@ -62,6 +62,15 @@ Before publication:
 4. Run repository validation, unit tests, `git diff --check`, and a privacy/secret scan of additions. Inspect the complete staged diff and stage exact paths. Update version, README, and changelog consistently; non-breaking reference refinements normally use PATCH. Packaging tests do not validate economic claims.
 5. Commit and push normally only after every gate passes. Stop on failed checks, permission errors, concurrent remote changes requiring review, or conflicts; preserve the proposed update and report the blocker.
 6. Read the exact remote commit and changed files back. Record the commit URL, file hashes, checks, and intentionally retained local preferences or overlays. Publishing instructions is not model training.
+
+## Architecture and release review
+
+Use a dedicated branch and pull request for new bundles, executable tools and changes to validation or distribution. A public branch is already public: apply the source, rights and privacy checks **before** the first push. Do not merge raw suggestion branches into a release.
+
+- Describe the research decision that changes, a counterexample, affected paths and any upgrade steps. Separate software results from any assistant evaluations actually run.
+- Review the full proposed change against the current `main` commit. If either side moves, recheck the differences and rerun affected checks before merging. Verify both Python jobs on the exact pull request head.
+- After merging, compare the resulting file tree and changed paths with the reviewed version, then verify both jobs on the `main` push. A squash creates a different commit. If tagging a release, point the tag at the verified merged commit, not the branch tip.
+- If a downstream publisher pins validation code, review the new trees before refreshing exact pins. Keep file permissions, publication scope and separate installation checks intact. Never skip a failed pin or treat a green build as a deployment receipt.
 
 ## Keep the library useful as it grows
 

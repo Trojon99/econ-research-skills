@@ -1,0 +1,30 @@
+{
+  "D0S0": {
+    "status": "rerun",
+    "source": "synthetic:D0S0",
+    "unit": "pp",
+    "target": "illustrative same population, contrast and horizon",
+    "value": 1
+  },
+  "D1S0": {
+    "status": "rerun",
+    "source": "synthetic:D1S0",
+    "unit": "pp",
+    "target": "illustrative same population, contrast and horizon",
+    "value": 3
+  },
+  "D0S1": {
+    "status": "rerun",
+    "source": "synthetic:D0S1",
+    "unit": "pp",
+    "target": "illustrative same population, contrast and horizon",
+    "value": 4
+  },
+  "D1S1": {
+    "status": "rerun",
+    "source": "synthetic:D1S1",
+    "unit": "pp",
+    "target": "illustrative same population, contrast and horizon",
+    "value": 9
+  }
+}

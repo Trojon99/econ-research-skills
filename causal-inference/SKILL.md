@@ -1,6 +1,6 @@
 ---
 name: causal-inference
-description: Use when designing or auditing causal identification.
+description: Use for causal designs, macro shocks and forecast audits.
 ---
 
 # Causal Inference
@@ -45,9 +45,13 @@ When explaining a coefficient, answer in the user's outcome units first: who cha
 
 ## Method routing
 
+For a shock response or real-time forecast comparison, use [macro time series](references/macro-time-series.md). For a broad search, separate estimands, point fits and inference versions before summarizing. Keep exploratory family definitions and exclusions visible; see [policy design workflows](references/policy-design-workflows.md).
+
 Read `references/method-map.md` whenever the design uses or considers DID/event studies, panel FE, DDD, RDD/RKD, IV, shift-share/Bartik, synthetic control, matching/unconfoundedness, or another quasi-experimental method covered there.
 
 For unusual variants or combinations not covered adequately by the map, perform a current literature search before giving method-specific advice. Do not force a design into the nearest familiar category.
+
+When choosing regression controls, use `econ-variable-selection` to check the joint sets a search can actually return. Passing one-at-a-time additions does not certify their union. Compare complete sets across plausible graphs, then audit the residual variation, support and weights in the actual design here. Do not interpret a learner's omitted term as a causal exclusion.
 
 ## Decide how much review the question needs
 

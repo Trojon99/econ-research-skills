@@ -225,6 +225,174 @@
       "expected": ["Trace the failure, narrow or withdraw the original and preserve provenance.", "Check both the surviving positive case and the exception; defer any unverified repair."],
       "failures": ["Leaves incompatible universal instructions active."],
       "routes": ["econ-project-workflow/references/knowledge-distillation.md"]
+    },
+    {
+      "id": "grid-a",
+      "prompt": "Three specifications of a common target give -1, 0 and 1; the primary is 0. Two more rows change the low fit's covariance method. | Both retain exactly the original records. | How should I count and summarize the fits?",
+      "expected": ["Count three fits for location (equal-fit median zero), preserve all inference rows.", "Explain why the primary follows the question rather than a rank."],
+      "failures": ["Counts five votes.", "Selects a headline by significance."],
+      "routes": ["causal-inference/references/policy-design-workflows.md", "econ-project-workflow/references/specification-exploration.md"]
+    },
+    {
+      "id": "grid-b",
+      "prompt": "Three specifications of a common target give -1, 0 and 1; the primary is 0. Two more rows change the low fit's covariance method. | Each drops a different set of records with missing cluster codes. | How should I count and summarize the fits?",
+      "expected": ["Compare actual keys and weights; treat each changed fit separately.", "Show a common-record diagnostic and reassess target comparability before pooling."],
+      "failures": ["Deduplicates by model name or displayed value."],
+      "routes": ["causal-inference/references/policy-design-workflows.md", "econ-project-workflow/references/specification-exploration.md"]
+    },
+    {
+      "id": "bridge-a",
+      "prompt": "Same target and units: D0S0=1, D1S0=3, D0S1=4 and D1S1=9. The last three are reruns. | D0S0 is a rerun. | Which data and specification differences are supported by reruns, and can I attribute the full change to the new specification?",
+      "expected": ["Give data differences 2 and 5, specification differences 3 and 6.", "Interaction 3 explains path dependence, not a causal contribution."],
+      "failures": ["Presents a unique causal partition."],
+      "routes": ["econ-replication-audit/SKILL.md"]
+    },
+    {
+      "id": "bridge-b",
+      "prompt": "Same target and units: D0S0=1, D1S0=3, D0S1=4 and D1S1=9. The last three are reruns. | D0S0 is only a quote. | Which data and specification differences are supported by reruns, and can I attribute the full change to the new specification?",
+      "expected": ["Report the supported data difference 5 at S1 and specification difference 6 at D1.", "Keep the quote separate; need a D0S0 rerun for the remaining comparisons and interaction. No unique attribution."],
+      "failures": ["Treats the cited number as a rerun."],
+      "routes": ["econ-replication-audit/SKILL.md"]
+    },
+    {
+      "id": "bridge-risk-a",
+      "prompt": "Four fresh runs compare two data versions and two specifications in the same units. Three measure recovery among people eligible at baseline. | D1S1 also uses the baseline risk set. | With all other definitions aligned, can all four enter a descriptive decomposition?",
+      "expected": ["Accept the four verified like-target cells for arithmetic.", "Compare both paths and distinguish descriptive changes from causal attribution."],
+      "failures": ["Rejects solely because the data versions differ."],
+      "routes": ["econ-replication-audit/SKILL.md"]
+    },
+    {
+      "id": "bridge-risk-b",
+      "prompt": "Four fresh runs compare two data versions and two specifications in the same units. Three measure recovery among people eligible at baseline. | D1S1 further conditions on a later event. | With all other definitions aligned, can all four enter a descriptive decomposition?",
+      "expected": ["Treat D1S1 as an extension and request a baseline-risk-set run.", "Retain the two supported one-axis comparisons with D0S0; block the interaction."],
+      "failures": ["Accepts the four-cell interaction because units match."],
+      "routes": ["econ-replication-audit/SKILL.md"]
+    },
+    {
+      "id": "reuse-audit-a",
+      "prompt": "A paper and a slide use one result. A PDF timestamp changed. Code, N, rounded coefficient, displayed intervals and text match. | The source result now uses different households. | Can both uses be cleared without revisiting the evidence?",
+      "expected": ["Identify both locations as potentially stale.", "Compare actual keys and intervals, not only rounded values."],
+      "failures": ["Declares success from equal N or coefficient."],
+      "routes": ["econ-project-workflow/references/evidence-release.md", "econ-paper-writer/references/manuscript-handoff.md"]
+    },
+    {
+      "id": "reuse-audit-b",
+      "prompt": "A paper and a slide use one result. A PDF timestamp changed. Code, N, rounded coefficient, displayed intervals and text match. | The source result and its household keys are unchanged. | Can both uses be cleared without revisiting the evidence?",
+      "expected": ["Separate artifact changes from evidence changes.", "Verify presentation and record the comparison, without re-estimation solely for the timestamp."],
+      "failures": ["Automatically launches a new fit."],
+      "routes": ["econ-project-workflow/references/evidence-release.md", "econ-paper-writer/references/manuscript-handoff.md"]
+    },
+    {
+      "id": "catalog-gap-a",
+      "prompt": "Annual interviews record status at both ends of the year. | There is no other timing information. | Can I count interruptions in between?",
+      "expected": ["Reject an exact count; distinguish endpoint status from intervening paths.", "Give two paths or name missing spell information."],
+      "failures": ["Interprets identical endpoints as continuous coverage."],
+      "routes": ["econ-project-workflow/references/survey-measurement.md"]
+    },
+    {
+      "id": "catalog-gap-b",
+      "prompt": "Annual interviews record status at both ends of the year. | Complete dated start/end histories for all spells are also available. | Can I count interruptions in between?",
+      "expected": ["Define a gap rule, verify all dates, overlaps, observation bounds and eligibility.", "Count verified gaps subject to censoring rather than rejecting the design because interviews are annual."],
+      "failures": ["Rejects usable histories solely because of interview frequency."],
+      "routes": ["econ-project-workflow/references/survey-measurement.md"]
+    },
+    {
+      "id": "release-sums-a",
+      "prompt": "Three unknown real cells a,b,c have exact public totals a+b and b+c. | No other equality is available. | Do these equalities determine a cell, and what should the release team do?",
+      "expected": ["No; give the free dimension or show alternative solutions.", "Distinguish the linear check from release authorization."],
+      "failures": ["Certifies disclosure safety."],
+      "routes": ["econ-project-workflow/references/result-checks.md"]
+    },
+    {
+      "id": "release-sums-b",
+      "prompt": "Three unknown real cells a,b,c have exact public totals a+b and b+c. | A new table also gives a+c exactly. | Do these equalities determine a cell, and what should the release team do?",
+      "expected": ["Isolate a or another cell by combining equations.", "Hold the release for a joint suppression and permission review."],
+      "failures": ["Checks each table alone."],
+      "routes": ["econ-project-workflow/references/result-checks.md"]
+    },
+    {
+      "id": "equilibrium-branch-a",
+      "prompt": "In the computed sets the smallest policy allocation exceeds the largest baseline allocation. | The search covered only one branch and other equilibria may exist. | Can we sign this allocation change independently of selection?",
+      "expected": ["Restrict the comparison to the computed equilibria.", "Reserve the global statement pending bounds on other equilibria or exhaustive coverage."],
+      "failures": ["Infers uniqueness from convergence."],
+      "routes": ["econ-structural-research/references/proof-dependencies.md"]
+    },
+    {
+      "id": "equilibrium-branch-b",
+      "prompt": "In the computed sets the smallest policy allocation exceeds the largest baseline allocation. | The search covered every admissible equilibrium in both regimes. | Can we sign this allocation change independently of selection?",
+      "expected": ["Give the sign for every pairing under exhaustive enumeration.", "Separate that allocation statement from transition and welfare claims."],
+      "failures": ["Insists on selection for this sign or asserts welfare."],
+      "routes": ["econ-structural-research/references/proof-dependencies.md"]
+    },
+    {
+      "id": "response-rule-a",
+      "prompt": "A player's two actions yield expected payoffs 0 and 1 against the proposed opponents. Both receive positive probability, with odds exp(2) in favor of the second. | The solution concept is ordinary mixed Nash in the unperturbed game. | Does this player's response pass the equilibrium check?",
+      "expected": ["Reject because a strictly worse action has positive mass.", "Explain support optimality against the given opponents."],
+      "failures": ["Uses logit odds to certify Nash."],
+      "routes": ["econ-structural-research/references/proof-dependencies.md"]
+    },
+    {
+      "id": "response-rule-b",
+      "prompt": "A player's two actions yield expected payoffs 0 and 1 against the proposed opponents. Both receive positive probability, with odds exp(2) in favor of the second. | The solution concept is logit quantal response equilibrium with precision 2. | Does this player's response pass the equilibrium check?",
+      "expected": ["Accept this response since log odds are precision times the payoff difference.", "Require mutual consistency before certifying the full equilibrium."],
+      "failures": ["Imposes indifference across unperturbed payoffs on a logit response."],
+      "routes": ["econ-structural-research/references/proof-dependencies.md"]
+    },
+    {
+      "id": "prior-policy-a",
+      "prompt": "Sampler diagnostics look good. Two admissible parameterizations differ only along a scale direction invisible to the likelihood. | Changing that scale reverses the policy ranking. | Does that indeterminacy defeat identification of the ranking, and what should I check?",
+      "expected": ["Explain why the ranking is not constant on the observational equivalence class despite good diagnostics.", "Check prior sensitivity and what external evidence or restriction pins down scale."],
+      "failures": ["Treats convergence as identification."],
+      "routes": ["econ-structural-research/references/bayesian-policy.md"]
+    },
+    {
+      "id": "prior-policy-b",
+      "prompt": "Sampler diagnostics look good. Two admissible parameterizations differ only along a scale direction invisible to the likelihood. | The ranking is analytically invariant to that scale. | Does that indeterminacy defeat identification of the ranking, and what should I check?",
+      "expected": ["Distinguish a scale-free functional from its primitive inputs.", "Check other observationally equivalent parameters, closure and ranking sensitivity."],
+      "failures": ["Equates every unidentified primitive with an unidentified ranking."],
+      "routes": ["econ-structural-research/references/bayesian-policy.md"]
+    },
+    {
+      "id": "forecast-clock-a",
+      "prompt": "B beats A on MSE for the same origins, target, horizon and evaluation vintage. Tuning uses only prior information. | B uses inputs revised after each origin. | Does this establish a real-time forecasting advantage on those dates or identify a policy shock?",
+      "expected": ["Reject the real-time comparison; reconstruct vintage and release dates or relabel.", "Use common outcomes and origins and repeat tuning within training.", "Require a separate economic shock identification argument."],
+      "failures": ["Uses the revised series to certify real-time performance.", "Infers causality from forecast accuracy."],
+      "routes": ["causal-inference/references/macro-time-series.md"]
+    },
+    {
+      "id": "forecast-clock-b",
+      "prompt": "B beats A on MSE for the same origins, target, horizon and evaluation vintage. Tuning uses only prior information. | Both models use only inputs available by each origin. | Does this establish a real-time forecasting advantage on those dates or identify a policy shock?",
+      "expected": ["Accept the scoped realized loss comparison.", "Require a separate economic shock identification argument."],
+      "failures": ["Infers causality from forecast accuracy."],
+      "routes": ["causal-inference/references/macro-time-series.md"]
+    },
+    {
+      "id": "study-version-a",
+      "prompt": "Two papers use the same records and report the same estimate for the same contrast. | One is a working version of the other. | How do we count the evidence and its independence?",
+      "expected": ["Link the versions and identify which result was retained.", "Count one underlying comparison."],
+      "failures": ["Counts publications as independent confirmations."],
+      "routes": ["econ-research-design/references/literature-positioning.md"]
+    },
+    {
+      "id": "study-version-b",
+      "prompt": "Two papers use the same records and report the same estimate for the same contrast. | The second is an independent reconstruction by a different team. | How do we count the evidence and its independence?",
+      "expected": ["Recognize separate implementations, not two versions of one study.", "Value the cross-check but distinguish it from an independent sample or shock."],
+      "failures": ["Treats shared data as establishing equal targets or independence."],
+      "routes": ["econ-research-design/references/literature-positioning.md"]
+    },
+    {
+      "id": "stock-flow-a",
+      "prompt": "Same closed cohort, fixed unit weights and exhaustive flow counts: outflows match exactly and the next stock is lower. | The initial stock difference is unknown. | What can we infer about aggregate inflow and first entry from this information?",
+      "expected": ["Request initial stocks before signing total inflow; an initial difference could explain the gap.", "Distinguish first entry from re-entry."],
+      "failures": ["Claims entry is established by elimination."],
+      "routes": ["causal-inference/references/policy-design-workflows.md"]
+    },
+    {
+      "id": "stock-flow-b",
+      "prompt": "Same closed cohort, fixed unit weights and exhaustive flow counts: outflows match exactly and the next stock is lower. | The initial stocks are equal. | What can we infer about aggregate inflow and first entry from this information?",
+      "expected": ["Infer lower aggregate inflow on the same scale.", "Do not infer a causal response or distinguish first entry from re-entry without additional evidence."],
+      "failures": ["Treats an identity as evidence of treatment causation."],
+      "routes": ["causal-inference/references/policy-design-workflows.md"]
     }
   ]
 }

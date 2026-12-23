@@ -90,6 +90,8 @@ When revising prose that sounds defensive, overqualified, generic, formulaic, ov
 
 ## Before delivery
 
+- If a source result changed, use the claim register from `econ-project-workflow` to revisit every dependent sentence, exhibit, response and slide even when the rounded number did not change. Check the rendered claim against approved sources; a text match alone does not verify its meaning.
+
 - For a source edit or a rebuilt PDF use [production checks](references/production-checks.md) and [Overleaf conventions](references/overleaf-conventions.md). Verify the source version and inspect the rendered output, not only the build log.
 - For a disputed result, referee response or submission, follow [manuscript handoff](references/manuscript-handoff.md). Match population, denominator, timing, contrast, units and uncertainty to source rows. A correct coefficient can still be described incorrectly.
 - Verify that title, abstract, exhibits and conclusion answer the same question. Output only the requested artifact or assessment. Use `econ-slides` for a deck, not manuscript layout rules.

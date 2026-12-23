@@ -95,6 +95,8 @@ If the user asks “什么意思”, “这一步在干嘛”, or equivalent, an
 
 ## 4. Method routing
 
+If a slide differs from the draft, name the versions and compare target, sample, horizon and units first. Ask the one question that would distinguish an update from a new estimand. A live discrepancy is not a failed replication. Use `econ-replication-audit` only for a requested follow-up check.
+
 Keep seminar-companion as a live workflow layer rather than duplicating detailed methodological content.
 
 - For full causal-design questions or estimator audits, route to the `causal-inference` skill.

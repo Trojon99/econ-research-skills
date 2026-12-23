@@ -1,0 +1,27 @@
+{
+  "version": "illustration-v1",
+  "target": [
+    "stock-pp",
+    "transition-pp"
+  ],
+  "sample": [
+    "eligible"
+  ],
+  "model": [
+    "base",
+    "extended"
+  ],
+  "inference": [
+    "design",
+    "alternative"
+  ],
+  "exclude": [
+    {
+      "when": {
+        "target": "transition-pp",
+        "model": "extended"
+      },
+      "why": "Illustration only: required history unavailable for the transition sample."
+    }
+  ]
+}

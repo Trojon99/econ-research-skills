@@ -13,19 +13,19 @@
 - Check whether the closest paper's finding predicts a composition change in who experiences the conditioning event.
 - Check every wording claim against the horizon actually supported; do not describe a short-lived difference as lasting.
 - Before listing an identification threat as unresolved (parallel trends, inference, placebo), search the result index and log for modules that already address it, and for the version the user adopted. Use the adopted version as the main figure, cite the full version for the appendix, and carry that module's recorded caveats into the figure note.
-- Before writing the headline magnitude, check where the anchor sits in the project's specification curve; report a range when the anchor is above the median.
+- State the design-based primary, with uncertainty. Compare it with credible alternatives on the same target. Show a labeled sensitivity range if useful; describe different targets separately. Trace either tail to the choices that produce it. A specification median is descriptive, never a rule for changing the headline.
 - Give a verdict, rank the problems, and list the strengths that rebut the main rival. When asked to fix the problems, run them as one bounded, frozen module, then rewrite the story at the strength the results support and append that version to the story working document rather than overwriting the history.
 
 When the goal is a story to present to others, do not release one small check per turn: inventory existing result files, put every remaining cheap data-internal check (competing-policy timing, alternative exposure anchor, pre-listed heterogeneity family, bootstrap inference) into one frozen module, and deliver the summary figures, pitch document, Q&A preparation and figure pack together, following [story-pitch-assembly.md](story-pitch-assembly.md). End with a stop-and-present recommendation and the gaps the current data cannot close.
 
 ## Settle the main specification before drafting
 
-When several sample definitions exist and the anchor sits above the specification-curve median, bring the choice to the user as a decision and recommend one option; do not switch silently.
+When several sample definitions imply materially different claims, recommend one on the basis of target, information timing, measurement and support. Bring a consequential change to the author with the original result and the strongest alternative, whether it raises or lowers the estimate. Do not switch silently.
 
 - Build a decision table showing, for each definition, whether it uses information from after the event, whether its filter depends on the outcome, and its estimate and p-value for each outcome. Exclude outcome-dependent filters from main-specification candidates.
 - Treat definitions retaining completed or otherwise different events as changes in the target population, not automatically cleaner or necessarily biased toward zero; later entry and group-specific composition can change the direction of the contrast.
 - Use classification-balance tests as diagnostics, not proof that treatment left classification unchanged or that future-information filtering is unbiased. Report the classification contrasts and uncertainty, explain the economic target and information timing, and retain a less restrictive definition as a labeled sensitivity.
-- When asked how p-hacking differs from broad exploration, answer that the line is in disclosure, selection criterion, claimed inference and validation, not in the number of tries. Disclosure does not remove winner's-curse upward bias, so report a range.
+- Broad exploration is legitimate. Record the search, prior results seen, selection criterion, reporting choice and genuinely new validation. Even transparent selection on extremes can exaggerate magnitude. A range across unlike targets or a list of stars cannot resolve selection bias.
 
 ## Audit a finished report or pitch for hard flaws
 

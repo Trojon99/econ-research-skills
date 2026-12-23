@@ -86,8 +86,9 @@ class RepositoryValidationTests(unittest.TestCase):
         self.assertIn("actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065", text)
         self.assertIn('python-version: ["3.11", "3.13"]', text)
         for command in ("python -m unittest discover -s tests -v", "python scripts/validate_repository.py",
+                        "python -B econ-variable-selection/scripts/test_audit_adjustment.py -v",
                         "python econ-project-workflow/scripts/validate_learning_ledger.py econ-project-workflow/templates/learning-ledger.json"):
-            self.assertIn(command, text)
+            self.assertIn("run: " + command, [line.strip() for line in text.splitlines()])
         self.assertNotIn("secrets.", text)
         self.assertNotIn("upload-artifact", text)
         self.assertNotIn("pull_request_target", text)

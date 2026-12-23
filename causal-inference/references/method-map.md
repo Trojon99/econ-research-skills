@@ -253,6 +253,8 @@ Seed literature to verify/update:
 
 ## Time-series shocks, local projections, and macro identification
 
+For LP versus VAR, SVAR restrictions, BVAR priors or real-time forecast scoring, first distinguish the policy innovation from a prediction target. Use [shock and forecast checks](macro-time-series.md) for the two workflows. A change of horizon, normalization or vintage changes the comparison.
+
 Do not call a time-series regression causal without an explicit shock-identification argument. Determine whether identification comes from timing restrictions, external instruments, narrative shocks, high-frequency surprises, sign restrictions, or another design.
 
 Audit shock exogeneity, anticipation, information effects, serial correlation, horizon overlap, state dependence, instrument strength, and whether the estimated impulse response corresponds to the intended structural shock.

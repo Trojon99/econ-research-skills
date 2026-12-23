@@ -38,6 +38,8 @@ For a layout-only request, preserve the wording, evidence and order unless a cha
 
 ## Workflow
 
+For a changed finding, link each preview, exhibit, backup and spoken answer to the same verified source row and compare sign, sample, unit and uncertainty. Use the claim register in `econ-project-workflow` to flag stale uses, then inspect the render. A presentation-only change does not require a new regression.
+
 1. **Establish the talk.** Audience, venue, length, whether questions are taken during the talk, and the template. If these are clear from the request, begin without asking.
 2. **Inventory the sources.** Paper version, result files, figures and their plot data. Map each slide's numbers to a source before writing it.
 3. **Outline by argument.** Choose the order for the talk type in [talk structure](references/talk-structure.md). Write slide titles first and read them in sequence: they should tell the argument on their own.
