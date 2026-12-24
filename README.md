@@ -4,7 +4,7 @@
 
 **Maintenance status:** Actively maintained
 
-**Last updated:** 2026-12-23
+**Last updated:** 2026-12-24
 
 **Source of truth:** GitHub `main`
 
