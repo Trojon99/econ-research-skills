@@ -130,6 +130,8 @@ For cumulative-return bounds, first verify that each horizon partitions a fixed 
 
 ## Reconciling an apparent contradiction with a published result
 
+For a paper or code audit, use `econ-replication-audit` to keep the quotation, original run, repairs, reconstruction and extension in separate columns. Plot matched contrasts on a common scale. Distinguish a blocked run from a discrepancy; show changes of target in a separate panel. If data and specification both differ, compare both orders where supported.
+
 Use this sequence when local descriptive trends or a subgroup DID seem to have the opposite sign from a paper.
 
 1. **Verify what the paper actually reports.** Read the outcome definition, sample restrictions, treatment/control construction, descriptive figure discussion and relevant regression table. Separate author-manuscript details from verified final-publication claims. A paper may report both an absolute decline in a figure and a negative adjusted effect; acknowledging only the latter can evade the user's actual objection.

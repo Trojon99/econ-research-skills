@@ -1,6 +1,6 @@
 ---
 name: econ-project-workflow
-description: Build research pipelines or distill new methods into skills.
+description: Use for data, research pipelines, grids and skill updates.
 ---
 
 # Economics Project Workflow
@@ -95,6 +95,11 @@ Do not invent a language-specific house style before the user has one. When repe
 
 ## Pass the right object to the next step
 
+- For broad specification searches use [exploration and resumption](references/specification-exploration.md). For an external paper or a discrepancy across data and methods, keep the original run distinct from repairs with `econ-replication-audit`.
+- For data discovery, build the concept-by-release catalog in [survey measurement](references/survey-measurement.md) before pooling extracts. Verify source coverage and actual keys, including incomplete histories.
+- For changed source rows, cross-document checks or restricted output use [claim and release checks](references/result-checks.md). Test the actual changed path on a passing fixture and a copy with one wrong input (e.g., keys, sign, lag order or vintage). A schema pass does not test a research judgment.
+
+- For a variable search, carry the `econ-variable-selection` decision record into the fit. Save the realized term list, absorbed or dropped columns, and separate key sets for candidate screening, training and final estimation. An unselected field can still exclude rows. Reconcile these sets in both directions before attributing an estimate change to controls.
 - If the variable cannot represent the economic construct, take that decision to `econ-research-design`. Verify how the survey actually records the variable here. Compare the resulting distributions in `econ-descriptive-analysis`; assess selection and the counterfactual in `causal-inference`.
 - Preserve the sample, clock, unit, estimand, weights and inference alongside each saved contrast. For an equilibrium moment, carry the mapping from observed to simulated records, not just a coefficient. Use `econ-structural-research` for identification, solution checks and counterfactual closure.
 - Reconcile expected and observed keys in both directions before comparing values. On a copy, make sure a missing cell and a changed value both fail. A clean run does not certify the research design. Report what was inspected, rerun, reconciled or blocked.

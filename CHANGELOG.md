@@ -4,6 +4,25 @@ This repository is actively maintained. Significant changes to skill behavior, r
 
 The project uses a lightweight Semantic Versioning convention. During `0.x`, MINOR releases may include architectural or naming changes while the skill system is still stabilizing. Starting with `1.0.0`, standard SemVer compatibility rules apply.
 
+## [0.7.0] - 2026-12-24
+
+### New skills
+
+- Add `econ-variable-selection` for choosing and explaining controls or predictors, with a variable decision record, design-specific checks, a small-DAG classic back-door checker and tests, and guidance on high-dimensional selection and specification comparisons.
+- Add `econ-replication-audit` to distinguish cited results, original runs, repairs and extensions. Include a calculator for partial and complete data-by-specification comparisons.
+
+### Research workflows
+
+- Connect research design, causal inference, project workflow and descriptive analysis to distinguish variable timing, joint adjustment, actual estimation samples and reporting choices.
+- Group exploration by estimand, realized fit and contrast, with separate inference variants. Replace rank-based headlines and correct stock-flow accounting. Add resumable grids and targeted tests.
+- Connect field catalogs, result-led discovery, study overlap, cross-document dependencies, revision decisions and release checks. Include optional CSV, numeric-use and exact linear disclosure checks.
+- Add proof dependencies, Bayesian policy sensitivity and shock-versus-forecast guidance, a paired forecast scoring utility and new manual reasoning pairs.
+
+### Maintenance
+
+- Include the bundled graph tests and case inventory checks in CI. Test for inconsistent forecast realizations across horizons and reject overlapping text markers in the numeric checker.
+- Add runnable examples, group references by topic and document the release review process. Existing skill paths remain unchanged.
+
 ## [0.6.13] - 2026-12-24
 
 - State what the Ding–Li bracket compares and under which observable conditions, distinguish standardized lagged-outcome adjustment from a pooled common-slope regression, and test baseline-level dependence on a non-overlapping earlier period.

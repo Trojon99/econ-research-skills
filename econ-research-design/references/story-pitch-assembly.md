@@ -27,7 +27,7 @@ Use when the user wants a complete story to present (to an advisor, coauthors, o
    12. Limitations on one page.
    13. Next steps.
    14. Appendix: Q&A quick table and figure list.
-5. **Magnitude.** Headline a range when the anchor estimate is above the specification-curve median or above a cleaner alternative estimate. Give any back-of-envelope conversion (for example per 1,000 people per year) only with its assumptions written beside it, and keep it out of formal writing.
+5. **Magnitude.** Lead with the defensible comparison. If a credible same-target alternative changes the magnitude materially in either direction, show both and explain the difference. A sensitivity range is neither a confidence interval nor a selection rule. Give any back-of-envelope conversion (for example per 1,000 people per year) only with its assumptions written beside it, and keep it out of formal writing.
 6. **Q&A preparation.** For each must-answer question, write:
    - a 30-second oral version;
    - backup details, with source-tagged numbers;

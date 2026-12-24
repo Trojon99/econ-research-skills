@@ -1,6 +1,6 @@
 ---
 name: econ-structural-research
-description: Use for structural and quantitative economics research.
+description: Use for theory, Bayesian or structural economics.
 version: 0.1.0
 author: Panfeng Hu (Trojon99), Hermes Agent
 metadata:
@@ -13,6 +13,8 @@ metadata:
 Develop, audit, estimate, and validate structural or quantitative economic models. Choose modeling complexity to answer the economic question, not to demonstrate a technique. This workflow complements reduced-form research and does not replace model-specific literature.
 
 ## When to Use
+
+For a theoretical proposition, equilibrium selection, comparative static or proof repair, follow [proof dependencies](references/proof-dependencies.md) without imposing an estimation task. For Bayesian estimation, check [priors, sampling and policy rankings](references/bayesian-policy.md). For empirical shock identification or a real-time forecast comparison, use the macro time-series guide in `causal-inference` before choosing a model.
 
 - Structural identification, calibration, estimation, simulation, or computational economics.
 - Dynamic choice, household or firm decisions, industrial organization, quantitative macroeconomics, equilibrium models, or transition dynamics.

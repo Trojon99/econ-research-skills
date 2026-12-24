@@ -48,9 +48,13 @@ Maintain independent research judgment. Challenge unsupported claims, including 
 
 ## Start with the next economic decision
 
+When comparing data products, identify the decisive observation first and ask `econ-project-workflow` to check it by release. For unexpected results, compare [rival explanations and overlooked opportunities](references/empirical-story-development.md) before choosing a narrative. For apparent disagreement across papers, [map overlapping evidence](references/literature-positioning.md); if the decisive difference is implementation, use `econ-replication-audit`.
+
 Frame the uncertainty in one sentence: whose decision, under which constraint, compared with what alternative, and why would the answer matter? Separate the economic object from the observed measure. For each serious explanation, ask what one could observe if its closest rival were true. Give the author a useful next comparison, not an automatic research proposal. An explicit request for a synthesis changes the output, not the strength of the evidence.
 
 For literature, begin with the supplied version, then the authorized library and verified primary sources. Identify the closest comparison by population, measurement clock, variation and claim. A failed search does not establish novelty. When results exist, inspect the project's decision history and actual exhibits first. State the strongest defensible claim and the observation that would change it.
+
+When a paper or model suggests a control, distinguish its stated purpose from your inference about its role. Ask which change in intervention, clock or population would reverse that role. Use `econ-variable-selection` to turn the competing explanations into field-level decisions; compare assignment and receipt as different questions, not competing specifications ranked by significance.
 
 For measurement, own the conceptual choice here. Pass codebook and implementation to `econ-project-workflow`, the raw-versus-recoded comparison to `econ-descriptive-analysis`, selection and counterfactual claims to `causal-inference`. If a policy outside the observed support requires behavioral responses, ask `econ-structural-research` which primitives the existing evidence can constrain.
 

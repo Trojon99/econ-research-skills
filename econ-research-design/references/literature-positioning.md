@@ -32,6 +32,10 @@ Mark the authors' stated contribution separately from any inferred contribution.
 
 ## Build Literature Clusters
 
+Before counting corroboration, make one row for each **study × version × claim**. Link working paper, revision and publication by study identity; keep exact locations and superseded estimates. Record population and period, data product and vintage, overlapping records, assignment event or instrument, contrast, outcome clock, scale, identifying restriction, estimate and uncertainty. Mark overlap as documented, plausible, unknown or ruled out on a stated dimension. A second team, an independent implementation, a new sample and a different shock are four different sources of independence.
+
+For an apparent conflict, align signs, levels versus changes, fixed-start versus event-selected samples, horizons and versions before comparing. A null and a significant estimate need not differ. Assess uncertainty in the difference accounting for shared observations or shocks; if covariance is unknown, do not assume independence. Label the relationship: duplicate version, implementation check, complementary estimand, transport test, substantive tension or unresolved. Identify one discriminating comparison (e.g., same cohort and transformation, different assignment rule) and what remains unidentified. Do not pool incompatible coefficients or use paper counts as weights. Keep newly found literature separate from the approved writing corpus.
+
 Group papers by question, mechanism, evidence, identification, measurement, setting, equilibrium logic, welfare object, or policy counterfactual. Avoid paper-by-paper chronology unless chronology itself explains an intellectual development.
 
 For each cluster, establish:

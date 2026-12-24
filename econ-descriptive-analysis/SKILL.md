@@ -17,11 +17,15 @@ Prefer figures whenever a figure can communicate the empirical pattern clearly. 
 
 ## From a question to a figure
 
+For a broad search, plot comparable fitted contrasts once per verified point fit, not once per variance option. Show sample retention, failed branches and inference sensitivity beside them. Label other populations or horizons separately. For a benchmark paper, use `econ-replication-audit` and [reconcile the contrast](references/result-interpretation.md) before attributing a discrepancy.
+
 1. State the comparison in words. Specify the outcome, unit, clock, population, denominator, weight and horizon. A change in a stock does not tell us which flow changed. A repeated cross-section does not identify individual paths.
 2. Count rows and unique units. Show who enters, leaves or becomes unobserved. Separate a structural skip from a missing answer and administrative censoring from attrition. Inspect subgroup support before interpreting a gap.
 3. Show the original measure beside the recode using common observations first. Then restore the intended samples to isolate composition. Check that the plotted denominator, timing and any weights reproduce a raw cell. If timing is not observed, show intervals or bounds instead of interpolating event dates.
 4. Start with levels, then the comparison that distinguishes explanations. For a DID show raw group paths separately from estimated event-time coefficients. Preserve the reference period, sample and cohort weights; a plot alone cannot validate a counterfactual. Pass design questions to `causal-inference`.
 5. Reuse the nearest verified output for a redraw. Save the values and counts behind the plot, label uncertainty and inspect the rendered result. State the main fact, a viable alternative explanation and what the exhibit cannot distinguish. Send construction defects to `econ-project-workflow`; take proxy validity to `econ-research-design`.
+
+When comparing control sets, display retention and support by group and period, then compare the base on its own rows, the base on common rows and the expanded model on those same rows. Retain required design terms throughout. Equal counts need not mean equal records. Label a new reference population or weighting rule separately; take variable roles to `econ-variable-selection`.
 
 For substantive analysis or a new figure set, use the relevant steps of [figure workflow](references/figure-workflow.md). For interpretation alone, start with the exhibit and its denominator.
 

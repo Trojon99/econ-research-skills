@@ -1,6 +1,6 @@
 # Econ Research Skills
 
-**Current version:** `v0.6.13`
+**Current version:** `v0.7.0`
 
 **Maintenance status:** Actively maintained
 
@@ -8,44 +8,65 @@
 
 **Source of truth:** GitHub `main`
 
-Reusable AI skills for economics research: research design, causal inference, descriptive analysis, structural and quantitative modeling, reproducible project workflows, academic writing, presentation slides, and seminar support.
+Research workflows for economists using AI assistants. Start with the question you need to answer, from choosing controls and auditing a replication to evaluating a counterfactual or revising a paper. Each skill works on its own and links to more detailed methods when needed.
+
+[Choose a skill](#skills) · [Install](#installation-and-use) · [Try the examples](#local-tools) · [Find a method](#method-references) · [Changes](CHANGELOG.md) · [Contribute](CONTRIBUTING.md) · [CI](https://github.com/Trojon99/econ-research-skills/actions/workflows/validate.yml?query=branch%3Amain)
+
+## Start with a research question
+
+| Ask | What to expect |
+| --- | --- |
+| “The coefficient fell after I added controls. Why?” | Compare the baseline on its original sample, the baseline on the common sample and the extended model on that same sample. Check variable timing before interpreting the change. |
+| “I cannot reproduce Table 2. Which step matters?” | Separate the published number from fresh results, find the first divergence and compare changes in data and specification in both orders where possible. |
+| “The solver converged. Can I recommend the policy?” | Check the equilibrium conditions and selection rule, which parameters the data identify, the financing assumption and whose welfare the comparison measures. |
+
+Include the material you can share, what may be executed and the output you want. You can also read a skill directly on GitHub without installing anything.
 
 ## Skills
 
 | Skill | Purpose |
 | --- | --- |
 | [econ-research-design](econ-research-design/SKILL.md) | Develop and stress-test research questions, literature positioning, evidence strategies, contributions, and preference-elicitation designs. |
+| [econ-variable-selection](econ-variable-selection/SKILL.md) | Choose controls or predictors from definitions, timing and design. Check adjustment sets, statistical screening and sample changes. |
 | [causal-inference](causal-inference/SKILL.md) | Design and audit causal identification, estimands, transport across populations, inference, and implementation choices. |
 | [econ-descriptive-analysis](econ-descriptive-analysis/SKILL.md) | Produce graph-first descriptive analysis, subgroup rate decompositions, first-event timing bounds, sample diagnostics, and relative-time parallel-trends figures. |
 | [econ-structural-research](econ-structural-research/SKILL.md) | Specify and identify structural models, estimate or calibrate parameters, validate solvers, and audit counterfactuals and welfare. |
 | [econ-project-workflow](econ-project-workflow/SKILL.md) | Organize reproducible economics projects across Stata, Python, R, Julia, and mixed-language workflows. |
+| [econ-replication-audit](econ-replication-audit/SKILL.md) | Reproduce a specific exhibit, distinguish original and repaired runs, and explain gaps across data and specifications. |
 | [econ-paper-writer](econ-paper-writer/SKILL.md) | Draft and revise source-grounded economics prose and LaTeX while preserving the author's substantive meaning. |
 | [econ-slides](econ-slides/SKILL.md) | Write, revise and walk through economics talk decks and posters: projection sizing, talk structure, question–answer consistency, and claims at the strength of the evidence. |
 | [seminar-companion](seminar-companion/SKILL.md) | Find the newest available paper version, provide an opening research briefing, and support live seminar discussion. |
-
-New workflow references cover [figure-source checks](econ-descriptive-analysis/references/data-pipeline-validation.md), [external data provenance](econ-project-workflow/references/external-data-provenance.md), and [manuscript handoff](econ-paper-writer/references/manuscript-handoff.md).
 
 ## Architecture and boundaries
 
 Organize by research function, not by individual estimator, language, or dataset.
 
 - **Research design** frames the economic uncertainty, evidence strategy, and relative contribution. It is conversational by default, not an unsolicited proposal generator.
+- **Variable selection** maps measured fields to a specific comparison. AI proposes roles and challenges assumptions. A graph check evaluates a supplied DAG; predictive selection does not establish identification.
 - **Causal inference** evaluates identifying variation and assumptions. It does not infer causality from statistical significance or an estimator's label.
 - **Descriptive analysis** diagnoses patterns and sample support. It does not promote descriptive differences into causal effects.
 - **Structural research** addresses primitives, identification, solution validation, equilibrium feedback, counterfactuals, and welfare. It does not treat fit as identification or force every question into a structural model.
 - **Project workflow** governs data lifecycle, entrypoints, validation, performance, and outputs. Preserve immutable raw data and auditable transformations.
+- **Replication** separates what a paper reports, what runs as supplied, what needed repair and what a changed design can establish.
 - **Paper writing** preserves source-grounded research meaning. Writing execution is not permission to silently redesign the study.
 - **Slides** present the paper's supported argument for a listening audience. Slide conventions apply to every deck; a talk does not redesign the study or strengthen its claims.
 - **Seminar support** is a live cross-cutting workflow, with deeper methodological work handled by the relevant module.
 
 Detailed methods and implementation conventions belong under their natural parent. For example, [preference elicitation](econ-research-design/references/preference-elicitation.md) lives under research design and [Stata conventions](econ-project-workflow/references/stata.md) under project workflow. Keep a small number of distinct top-level modules.
 
-### Where to make the next edit
+### Find the relevant decision
 
 Pick the decision the new evidence changes. Read its entry and the named topical passage. There is no need to load every skill or follow every reference. The [distillation protocol](econ-project-workflow/references/knowledge-distillation.md) explains how to compare competing rules, keep sources and handle exceptions.
 
 | Question | Start here | Hand off when needed |
 | --- | --- | --- |
+| Should this variable enter the regression? | [Field roles and timing](econ-variable-selection/references/variable-decisions.md) | [Joint adjustment checks](econ-variable-selection/references/adjustment-sets.md) → [statistical selection and common-sample comparisons](econ-variable-selection/references/selection-and-comparison.md) |
+| Which results belong together? | [Specification exploration](econ-project-workflow/references/specification-exploration.md) | [Lead estimate and alternatives](econ-research-design/references/story-to-exhibits.md) |
+| Which data can answer the question? | [Field catalog](econ-project-workflow/references/survey-measurement.md) | [Observed implications](econ-descriptive-analysis/references/result-interpretation.md) |
+| Did a change invalidate other claims or expose a cell? | [Result and disclosure checks](econ-project-workflow/references/result-checks.md) | [Manuscript handoff](econ-paper-writer/references/manuscript-handoff.md) |
+| Are these independent studies or versions? | [Evidence relationships](econ-research-design/references/literature-positioning.md) | [Replication](econ-replication-audit/SKILL.md) |
+| Does the policy claim survive a new assumption? | [Proof dependencies](econ-structural-research/references/proof-dependencies.md) | [Bayesian policy sensitivity](econ-structural-research/references/bayesian-policy.md) |
+| Is this a shock response or a prediction? | [Macro time series](causal-inference/references/macro-time-series.md) | [Model closure](econ-structural-research/references/evidence-to-equilibrium.md) |
 | Is a proxy defensible? | [Construct and selection](econ-research-design/references/measurement-sensitivity-audit.md) | [Survey timing and codebook](econ-project-workflow/references/survey-measurement.md) → [observed classification](econ-descriptive-analysis/references/panel-transitions.md) → [risk-set identification](causal-inference/references/survival-riskset-audit.md) |
 | Are we seeing a flow or a changing stock? | [Linked paths and denominators](econ-descriptive-analysis/references/transition-paths.md) | [Event windows and selection](econ-research-design/references/event-window-audit.md) |
 | Can this estimate support a different policy? | [Design review](causal-inference/references/design-review.md) | [Observed targets, behavior and equilibrium](econ-structural-research/references/evidence-to-equilibrium.md) |
@@ -58,8 +79,10 @@ Each skill has a standalone entrypoint and optional supporting material:
 ```text
 skill-name/
 ├── SKILL.md
-├── agents/
+├── agents/        # optional presentation metadata
 │   └── openai.yaml
+├── templates/     # optional examples and records
+├── scripts/       # optional checked utilities
 ├── references/    # optional, loaded as needed
 └── assets/        # optional
 ```
@@ -73,6 +96,7 @@ Repository maintenance files are kept outside skill bundles:
 - [CONTRIBUTING.md](CONTRIBUTING.md): maintenance and synchronization rules.
 - [scripts/validate_repository.py](scripts/validate_repository.py): packaging checks.
 - [tests/test_validate_repository.py](tests/test_validate_repository.py): regression tests for those checks.
+- [evaluations](evaluations/README.md): manual reasoning cases, separate from software tests.
 
 ## Installation and use
 
@@ -96,6 +120,24 @@ After installation, verify each skill is discoverable with `skills_list` and rea
 
 Install the complete skill directory, not just `SKILL.md`, using the platform's supported workflow. Keep relative reference and asset paths intact. Where an instruction names a Hermes tool, use the platform's equivalent permitted capability rather than inventing that tool API.
 
+## Local tools
+
+From a checkout, try these standard-library examples with Python 3.9 or later. Both read synthetic inputs, print JSON and require no research data or assistant account.
+
+```bash
+python3 -B econ-replication-audit/scripts/bridge.py econ-replication-audit/templates/bridge-example.json
+python3 -B econ-project-workflow/scripts/spec_grid.py econ-project-workflow/templates/exploration-example.json
+```
+
+The first reports a total difference of 8 and an interaction of 3. The second lists eight planned combinations, including two exclusions. It does not fit a model. See the [replication comparison](econ-replication-audit/SKILL.md) and [resumable grid](econ-project-workflow/references/specification-exploration.md) for the input contracts and limitations.
+
+| Other checks | What they check | What remains a research decision |
+| --- | --- | --- |
+| [Adjustment sets](econ-variable-selection/references/adjustment-sets.md) | Classic back-door criterion on a supplied small DAG | Whether the graph is credible |
+| [Field catalog](econ-project-workflow/references/survey-measurement.md) | CSV fields, keys and missingness | Whether the field measures the construct |
+| [Registered numbers and disclosure](econ-project-workflow/references/result-checks.md) | Marked text against result rows; recovery of cells from linear totals | Interpretation, visual review and permission to release |
+| [Forecast comparisons](causal-inference/references/macro-time-series.md) | Losses on matched dates with declared information and vintage | Credibility of the information set and identification of shocks |
+
 ## Versioning and maintenance
 
 The library uses lightweight Semantic Versioning:
@@ -106,32 +148,34 @@ The library uses lightweight Semantic Versioning:
 
 Keep README, `VERSION`, and the newest changelog entry consistent. The first formally versioned release is `v0.2.0`; earlier history remains in Git without retroactively assigned versions.
 
-Run the local packaging checks from the repository root:
+Run the same checks as [CI](.github/workflows/validate.yml) from the repository root:
 
 ```bash
 python3 scripts/validate_repository.py
 python3 -m unittest discover -s tests -v
+python3 -B econ-variable-selection/scripts/test_audit_adjustment.py -v
+python3 econ-project-workflow/scripts/validate_learning_ledger.py econ-project-workflow/templates/learning-ledger.json
 ```
 
-These checks assess metadata consistency, skill packaging, catalog coverage, and local inline Markdown links. They do not validate external URLs, citations, methodological correctness, solver convergence, or economic identification. Verify those separately when relevant.
+These checks cover packaging, local links, synthetic regressions, case structure and the empty ledger. They do not run an assistant, verify citations, establish a graph's validity, certify solver convergence or identify economic effects.
 
-## Incremental frontier references
+## Method references
 
-Optional, provisional full-text-grounded lessons are available for [sensitive-outcome measurement](causal-inference/references/nber-frontier.md) and [approximate estimation and allocation-policy counterfactuals](econ-structural-research/references/nber-frontier.md). See the [weekly review workflow](econ-research-design/references/weekly-nber-idea-refresh.md) for coverage, reading boundaries, and evidence gates. Public synchronization follows the owner authorization and checks in [CONTRIBUTING.md](CONTRIBUTING.md); local project overlays and preferences remain local.
+| Task | Selected guides |
+| --- | --- |
+| Trace a result | [External data](econ-project-workflow/references/external-data-provenance.md) · [Sample transformations](econ-project-workflow/references/sample-transform-audit.md) · [Figure sources](econ-descriptive-analysis/references/data-pipeline-validation.md) · [Manuscript handoff](econ-paper-writer/references/manuscript-handoff.md) |
+| Define a measure | [Sensitivity to measurement](econ-research-design/references/measurement-sensitivity-audit.md) · [AI text measurement](econ-research-design/references/text-measurement-inference.md) · [Bounded and quantile outcomes](econ-descriptive-analysis/references/bounded-quantile-outcomes.md) · [Nonlinear binned functions](econ-descriptive-analysis/references/nonlinear-binned-functions.md) |
+| Specify a comparison | [Causal graphs](causal-inference/references/causal-graphs-adjustment.md) · [Potential outcomes and assignment](causal-inference/references/potential-outcomes-assignment.md) · [Regression and projection](econ-descriptive-analysis/references/regression-projection-inference.md) · [Estimands and inference](causal-inference/references/applied-estimand-inference.md) |
+| Audit identification | [DID trends](causal-inference/references/did-target-sensitivity.md) · [IV](causal-inference/references/iv-identification-audit.md) · [RD support](causal-inference/references/rd-running-variable-audit.md) · [Synthetic controls](causal-inference/references/synthetic-control-audit.md) · [Matching](causal-inference/references/matching-weighting-audit.md) · [Mediation](causal-inference/references/mediation-estimands-audit.md) |
+| Follow observations over time | [Dynamic panels](causal-inference/references/dynamic-panel-moments.md) · [Panel DML](causal-inference/references/dml-panel-audit.md) · [Common factors](causal-inference/references/common-factor-panel-audit.md) · [Risk sets](causal-inference/references/survival-riskset-audit.md) |
+| Estimate behavior and technology | [Discrete choice](econ-structural-research/references/discrete-choice-identification.md) · [Production functions](econ-structural-research/references/production-function-identification.md) · [Frontier efficiency](econ-structural-research/references/frontier-efficiency-audit.md) |
+| Evaluate policy in equilibrium | [Evidence to equilibrium](econ-structural-research/references/evidence-to-equilibrium.md) · [Spatial models](econ-structural-research/references/spatial-equilibrium-implementation.md) · [DSGE solvers](econ-structural-research/references/dsge-solver-audit.md) |
 
-## Applied-method references
-
-Bounded applied lessons are available for [estimands and inference](causal-inference/references/applied-estimand-inference.md), [nonlinear binned functions](econ-descriptive-analysis/references/nonlinear-binned-functions.md), and [evidence to equilibrium](econ-structural-research/references/evidence-to-equilibrium.md). These distinguish complete tutorial reading from selected primary-source checks; software execution and full proof audits are not claimed.
-
-For forwarded research articles, the [article-intake protocol](econ-project-workflow/references/research-article-intake.md) separates genuine reading, canonical knowledge-base filing, evidence-gated skill promotion, and privacy-preserving GitHub maintenance.
-
-
-Applied audit coverage also includes [DID targets and trend sensitivity](causal-inference/references/did-target-sensitivity.md), [IV identification](causal-inference/references/iv-identification-audit.md), [RD running-variable support](causal-inference/references/rd-running-variable-audit.md), [synthetic controls](causal-inference/references/synthetic-control-audit.md), [sample/transform auditing](econ-project-workflow/references/sample-transform-audit.md), and [measurement/sensitivity design](econ-research-design/references/measurement-sensitivity-audit.md). Transparent exploratory analysis remains supported; tutorial reading and documentation checks are not code execution or comprehensive method certification.
-
-
-Targeted references additionally cover [panel/dynamic DML](causal-inference/references/dml-panel-audit.md), [mediation estimands](causal-inference/references/mediation-estimands-audit.md), [AI text measurement](econ-research-design/references/text-measurement-inference.md), [bounded and quantile outcomes](econ-descriptive-analysis/references/bounded-quantile-outcomes.md), and [common-factor panel inference](causal-inference/references/common-factor-panel-audit.md). Existing DID and applied-estimand references integrate outcome-scale and treatment-version lessons without replacing local project supplements.
+The [weekly review workflow](econ-research-design/references/weekly-nber-idea-refresh.md) explains the evidence behind provisional notes on [sensitive outcomes](causal-inference/references/nber-frontier.md) and [allocation policies](econ-structural-research/references/nber-frontier.md). Distinguish source reading from independent proof checks and software execution. Keep private project extensions local.
 
 ## Incremental knowledge learning
+
+For forwarded research articles, the [article-intake protocol](econ-project-workflow/references/research-article-intake.md) separates reading, knowledge-base filing, skill revision and publication.
 
 For supplied articles, books and chapters, use the [shared distillation protocol](econ-project-workflow/references/knowledge-distillation.md): register actual source/edition scope, read a coherent part, extract candidates, check critical support, compare with existing knowledge, integrate or defer, and verify the receipt. Conceptual knowledge goes into subject references; repeatable decisions go into skills; original sources, private project implications and reading records stay local. Chapter completion is not complete-book reading.
 
@@ -145,10 +189,7 @@ python3 econ-project-workflow/scripts/validate_learning_ledger.py /authorized/ta
 
 Replace the illustrative path with the actual authorized task file. Add `--root /authorized/repository` to check promotion targets against the selected checkout. This read-only helper validates declarations, identifiers, cross-references and target containment; it does not read sources, execute tutorial code or prove a claim true. Keep real task ledgers outside public Git.
 
-[Behavior cases](evaluations/README.md) test reasoning only when actually run and reviewed. The GitHub workflow runs packaging and ledger integrity checks, not research ingestion, external LLM calls or scientific certification.
-
-
-Further model and implementation coverage includes [spatial-equilibrium-implementation](econ-structural-research/references/spatial-equilibrium-implementation.md), [dsge-solver-audit](econ-structural-research/references/dsge-solver-audit.md), [production-function-identification](econ-structural-research/references/production-function-identification.md), [frontier-efficiency-audit](econ-structural-research/references/frontier-efficiency-audit.md), [discrete-choice-identification](econ-structural-research/references/discrete-choice-identification.md), [dynamic-panel-moments](causal-inference/references/dynamic-panel-moments.md), [matching-weighting-audit](causal-inference/references/matching-weighting-audit.md), [survival-riskset-audit](causal-inference/references/survival-riskset-audit.md). Lessons are integrated by topic, with unresolved claims retained outside the public bundle; primary-source checks are scoped and source software has not been executed.
+[Behavior cases](evaluations/README.md) test reasoning only when actually run and reviewed. Keep responses and unresolved source claims out of public bundles.
 
 ## Research principles
 
@@ -156,15 +197,6 @@ Prioritize accuracy, skepticism, reproducibility, explicit reasoning, and verifi
 
 Methodological and software references are updateable snapshots, not a frozen canon. Re-verify current papers, publication status, institutional details, and package behavior when recency matters.
 
-## Planned expansion
-
-Structural and quantitative research now has a dedicated workflow. Dedicated macroeconometric guidance remains a possible future extension, not a currently shipped module. Python, R, and Julia implementation guides should normally extend `econ-project-workflow`; Stata currently has the detailed backend reference.
-
 ## License
 
 No license has been added. Public visibility permits reading but does not itself grant an open-source reuse license. Any licensing change requires an explicit owner decision.
-
-
-## Causal and regression foundations
-
-On-demand foundations now cover [causal graphs and adjustment](causal-inference/references/causal-graphs-adjustment.md), [potential outcomes and assignment-based inference](causal-inference/references/potential-outcomes-assignment.md), and [conditional means, projection and inference](econ-descriptive-analysis/references/regression-projection-inference.md). Existing matching, RD, IV, DID/DDD and synthetic-control references integrate bounded conceptual refinements without replacing modern methods or local overlays. Stable textbook definitions and concepts can remain reading-level knowledge; scoped primary checks are distinguished from complete proofs and source-software execution.
