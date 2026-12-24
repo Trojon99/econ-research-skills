@@ -55,7 +55,7 @@ Use when outlining or revising the order and content of an economics deck. Every
 
 ## Mechanism and interpretation
 
-- Lay out the interpretation as one chain for each group (event → what absorbs it → outcome). If the chain implies that something worsened for everyone after the change, say what, because a difference-in-differences reading requires the treated group to have been heading the same way.
+- Lay out the interpretation as one chain for each group (event → what absorbs it → outcome). For a simple additive difference-in-differences comparison, ask why, without treatment, the two means would have changed by the same amount in the same direction over that interval on the displayed scale. A recession can depress both means by different amounts. If parallel trends are conditional, explain the comparison within comparable strata rather than asserting equality of raw changes.
 - When mechanism evidence is shown, give each link its own slide: the title states the check, the box states the finding. End with a table of prediction → finding → fits.
 - A sign in the predicted direction is not confirmation. Show the direct test separately from any derived measure. If the mechanism requires a response of at least one percentage point, a 95% interval of [−0.02, 0.06] points challenges that magnitude while [−1.92, 5.92] leaves it open. Justify the benchmark independently. A non-significant p-value alone tells you neither how precise the estimate is nor whether the effect is negligible.
 - When groups are defined by a status measured at a date, an outcome measured at that same date is mechanically extreme for the selected groups. Do not use that period as "before"; keep a backup that shows the artefact.

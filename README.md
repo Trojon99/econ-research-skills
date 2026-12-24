@@ -1,10 +1,10 @@
 # Econ Research Skills
 
-**Current version:** `v0.7.0`
+**Current version:** `v0.7.1`
 
 **Maintenance status:** Actively maintained
 
-**Last updated:** 2026-12-24
+**Last updated:** 2026-12-25
 
 **Source of truth:** GitHub `main`
 
