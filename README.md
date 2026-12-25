@@ -1,10 +1,10 @@
 # Econ Research Skills
 
-**Current version:** `v0.7.1`
+**Current version:** `v0.7.2`
 
 **Maintenance status:** Actively maintained
 
-**Last updated:** 2026-12-25
+**Last updated:** 2026-12-26
 
 **Source of truth:** GitHub `main`
 
@@ -28,7 +28,7 @@ Include the material you can share, what may be executed and the output you want
 | --- | --- |
 | [econ-research-design](econ-research-design/SKILL.md) | Develop and stress-test research questions, literature positioning, evidence strategies, contributions, and preference-elicitation designs. |
 | [econ-variable-selection](econ-variable-selection/SKILL.md) | Choose controls or predictors from definitions, timing and design. Check adjustment sets, statistical screening and sample changes. |
-| [causal-inference](causal-inference/SKILL.md) | Design and audit causal identification, estimands, transport across populations, inference, and implementation choices. |
+| [causal-inference](causal-inference/SKILL.md) | Design and audit causal identification, estimands, transport across populations, inference, implementation choices, and real-time forecast comparisons. |
 | [econ-descriptive-analysis](econ-descriptive-analysis/SKILL.md) | Produce graph-first descriptive analysis, subgroup rate decompositions, first-event timing bounds, sample diagnostics, and relative-time parallel-trends figures. |
 | [econ-structural-research](econ-structural-research/SKILL.md) | Specify and identify structural models, estimate or calibrate parameters, validate solvers, and audit counterfactuals and welfare. |
 | [econ-project-workflow](econ-project-workflow/SKILL.md) | Organize reproducible economics projects across Stata, Python, R, Julia, and mixed-language workflows. |

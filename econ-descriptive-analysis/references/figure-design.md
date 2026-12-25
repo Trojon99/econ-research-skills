@@ -21,6 +21,8 @@ Before comparing surveys, align or disclose the measurement month, school level 
 | Is attrition differential? | Follow-up share plot by baseline group |
 | Are topical-module measures comparable over waves? | Wave-specific prevalence/mean trend |
 
+For a gap in percentage points, plot the rates or subtract them directly. Setting each series to 100 in the base period compares proportional growth instead: a rise from 20% to 25% and one from 40% to 50% both end at 125, yet the gap widens by five points. Label the base period and omit the ratio index for a zero base.
+
 ## Diagnostic versus paper figures
 
 Create diagnostic figures liberally when they help detect data or design problems. Keep publication figures selective.

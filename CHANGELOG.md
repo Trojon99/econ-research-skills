@@ -4,6 +4,11 @@ This repository is actively maintained. Significant changes to skill behavior, r
 
 The project uses a lightweight Semantic Versioning convention. During `0.x`, MINOR releases may include architectural or naming changes while the skill system is still stabilizing. Starting with `1.0.0`, standard SemVer compatibility rules apply.
 
+## [0.7.2] - 2026-12-26
+
+- Check forecast update schedules, group composition after weight caps, and inherited resources in welfare comparisons.
+- Distinguish rate gaps from indexed growth, use verified totals to classify incomplete spells, and check both limits of practical equivalence.
+
 ## [0.7.1] - 2026-12-25
 
 - Clarify the untreated change behind a difference-in-differences slide and when a common treatment slope is estimable across strata.
