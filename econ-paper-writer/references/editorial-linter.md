@@ -87,7 +87,7 @@ For empirical sections, check the logic in this order:
 
 Treat robustness checks as responses to named threats, not as an unexplained inventory. Treat mechanism evidence as evidence for a channel only to the degree that the auxiliary outcome, timing pattern, subgroup result, or additional design bears on that channel. Plain heterogeneity is not automatically mechanism identification.
 
-When a paragraph attributes a coefficient change to added controls, compare the estimation samples first. If observations also change, report both changes; the two columns alone do not isolate the role of the controls. Equal counts do not establish identical observations.
+When a paragraph attributes a coefficient change to added controls, compare the estimation samples first. If observations also change, report both changes; the two columns alone do not isolate the role of the controls. Equal counts do not establish identical observations. On the same sample, a stable coefficient shows little movement under those adjustments. Even a large gain in fit can come from predictors unrelated to treatment. To claim a bound on omitted bias, give the assumptions connecting observed and omitted factors and show the implied bound.
 
 For a claim that two groups respond differently, locate inference for the *difference* on the scale claimed. One estimate passing a significance threshold and another missing it does not test that difference; neither does visual overlap of their separate intervals. Without a reported contrast, describe the point estimates without claiming a statistically established gap.
 
