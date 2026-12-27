@@ -199,4 +199,8 @@ Methodological and software references are updateable snapshots, not a frozen ca
 
 ## License
 
-No license has been added. Public visibility permits reading but does not itself grant an open-source reuse license. Any licensing change requires an explicit owner decision.
+The project's original code and skill documentation are available under the [MIT License](LICENSE). Keep the copyright and permission notices in all copies or substantial portions, including when you redistribute a single skill.
+
+Third-party material retains its own terms. Some adapted passages are for **noncommercial use only**. Check the [third-party notices](THIRD_PARTY_NOTICES.md) before reusing a guide or distributing the full collection.
+
+**Suggested citation (optional):** Panfeng Hu, *[Econ Research Skills](https://github.com/Trojon99/econ-research-skills)*. Include the version or commit you used.
