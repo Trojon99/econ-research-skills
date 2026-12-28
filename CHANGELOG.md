@@ -4,6 +4,12 @@ This repository is actively maintained. Significant changes to skill behavior, r
 
 The project uses a lightweight Semantic Versioning convention. During `0.x`, MINOR releases may include architectural or naming changes while the skill system is still stabilizing. Starting with `1.0.0`, standard SemVer compatibility rules apply.
 
+## [0.7.5] - 2026-12-29
+
+- Check whether alternative treatment definitions imply the same reduced form after rounding.
+- Distinguish mean balance imposed by overlap weights from evidence about omitted covariates.
+- Use jointly feasible histories for changes in hazards and signed regression weights for missing outcomes.
+
 ## [0.7.4] - 2026-12-28
 
 - Check the membership date behind a data request before treating a complete download as the intended cohort.
