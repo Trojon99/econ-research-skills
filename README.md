@@ -1,10 +1,10 @@
 # Econ Research Skills
 
-**Current version:** `v0.7.7`
+**Current version:** `v0.7.8`
 
 **Maintenance status:** Actively maintained
 
-**Last updated:** 2026-12-31
+**Last updated:** 2027-01-01
 
 **Source of truth:** GitHub `main`
 
@@ -29,7 +29,7 @@ Include the material you can share, what may be executed and the output you want
 | [econ-research-design](econ-research-design/SKILL.md) | Develop and stress-test research questions, literature positioning, evidence strategies, power for planned tests, contributions, and preference-elicitation designs. |
 | [econ-variable-selection](econ-variable-selection/SKILL.md) | Choose controls or predictors from definitions, timing and design. Check adjustment sets, statistical screening and sample changes. |
 | [causal-inference](causal-inference/SKILL.md) | Design and audit causal identification, estimands, transport across populations, overlap weighting, IV table consistency and testable implications, inference, implementation choices, and real-time forecast comparisons. |
-| [econ-descriptive-analysis](econ-descriptive-analysis/SKILL.md) | Produce graph-first descriptive analysis, subgroup rate decompositions, first-event timing, hazard and regression bounds with shared missing observations, sample diagnostics, and relative-time parallel-trends figures. |
+| [econ-descriptive-analysis](econ-descriptive-analysis/SKILL.md) | Produce graph-first descriptive analysis, subgroup rate decompositions, first-event timing, bounds on the number of people exiting and time spent inactive, hazard and regression bounds with shared missing observations, sample diagnostics, and relative-time parallel-trends figures. |
 | [econ-structural-research](econ-structural-research/SKILL.md) | Specify and identify structural models, estimate or calibrate parameters, validate solvers, and audit counterfactuals and welfare. |
 | [econ-project-workflow](econ-project-workflow/SKILL.md) | Audit source populations and organize reproducible economics projects across Stata, Python, R, Julia, and mixed-language workflows. |
 | [econ-replication-audit](econ-replication-audit/SKILL.md) | Reproduce a specific exhibit, distinguish original and repaired runs, and explain gaps across data and specifications. |
