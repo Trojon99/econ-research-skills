@@ -112,6 +112,8 @@ Do not invent an intuition, assumption role, or identification argument that the
 
 When a sequence problem is rewritten as a Bellman equation, trace each dated input into the recursive form. For example, if the wage varies by date, what lets the reader recover the relevant wage from the stated time or state? A suppressed subscript may be shorthand; check the author's definition before assuming a constant wage or adding a state variable.
 
+When editing a sum, check which indices label the answer. For a square flow table with the same regions on both axes, `sum_j x_ij` reports shipments by origin. An unused `k` can replace `j` throughout over the same range. Using `i` instead gives `sum_i x_ii`, one total for shipments within regions. Expand two rows to check the difference. If the intended quantity is unclear, ask the author rather than changing the formula.
+
 ## 8. Run the language linter
 
 Flag and repair these patterns when they reduce precision:

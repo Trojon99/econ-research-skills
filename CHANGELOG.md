@@ -4,6 +4,11 @@ This repository is actively maintained. Significant changes to skill behavior, r
 
 The project uses a lightweight Semantic Versioning convention. During `0.x`, MINOR releases may include architectural or naming changes while the skill system is still stabilizing. Starting with `1.0.0`, standard SemVer compatibility rules apply.
 
+## [0.7.9] - 2027-01-02
+
+- Count only months after the proposed start in both feasibility checks. Bound repeat exits and returns from monthly participation counts, and use known exit flows to narrow the range of distinct people who left.
+- Check whether renaming a summation index changes what the equation measures.
+
 ## [0.7.8] - 2027-01-01
 
 - Bound how many people exited at least once from participation curves. Use exact activity totals to recover feasible inactive durations and distinguish path-dependent outcomes from additive counts in regression bounds.

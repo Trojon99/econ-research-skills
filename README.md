@@ -1,10 +1,10 @@
 # Econ Research Skills
 
-**Current version:** `v0.7.8`
+**Current version:** `v0.7.9`
 
 **Maintenance status:** Actively maintained
 
-**Last updated:** 2027-01-01
+**Last updated:** 2027-01-02
 
 **Source of truth:** GitHub `main`
 
@@ -29,11 +29,11 @@ Include the material you can share, what may be executed and the output you want
 | [econ-research-design](econ-research-design/SKILL.md) | Develop and stress-test research questions, literature positioning, evidence strategies, power for planned tests, contributions, and preference-elicitation designs. |
 | [econ-variable-selection](econ-variable-selection/SKILL.md) | Choose controls or predictors from definitions, timing and design. Check adjustment sets, statistical screening and sample changes. |
 | [causal-inference](causal-inference/SKILL.md) | Design and audit causal identification, estimands, transport across populations, overlap weighting, IV table consistency and testable implications, inference, implementation choices, and real-time forecast comparisons. |
-| [econ-descriptive-analysis](econ-descriptive-analysis/SKILL.md) | Produce graph-first descriptive analysis, subgroup rate decompositions, first-event timing, bounds on the number of people exiting and time spent inactive, hazard and regression bounds with shared missing observations, sample diagnostics, and relative-time parallel-trends figures. |
+| [econ-descriptive-analysis](econ-descriptive-analysis/SKILL.md) | Produce graph-first descriptive analysis, subgroup rate decompositions, first-event timing, bounds on exit events, distinct people exiting and time spent inactive, hazard and regression bounds with shared missing observations, sample diagnostics, and relative-time parallel-trends figures. |
 | [econ-structural-research](econ-structural-research/SKILL.md) | Specify and identify structural models, estimate or calibrate parameters, validate solvers, and audit counterfactuals and welfare. |
 | [econ-project-workflow](econ-project-workflow/SKILL.md) | Audit source populations and organize reproducible economics projects across Stata, Python, R, Julia, and mixed-language workflows. |
 | [econ-replication-audit](econ-replication-audit/SKILL.md) | Reproduce a specific exhibit, distinguish original and repaired runs, and explain gaps across data and specifications. |
-| [econ-paper-writer](econ-paper-writer/SKILL.md) | Draft and revise source-grounded economics prose and LaTeX while preserving the author's substantive meaning and checking claims across specifications. |
+| [econ-paper-writer](econ-paper-writer/SKILL.md) | Draft and revise source-grounded economics prose and LaTeX. Preserve meaning when editing equations and check claims across specifications. |
 | [econ-slides](econ-slides/SKILL.md) | Write, revise and walk through economics talk decks and posters: projection sizing, talk structure, question–answer consistency, and claims at the strength of the evidence. |
 | [seminar-companion](seminar-companion/SKILL.md) | Find the newest available paper version, provide an opening research briefing, and support live seminar discussion. |
 
